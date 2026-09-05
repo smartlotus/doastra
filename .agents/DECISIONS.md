@@ -10,3 +10,8 @@
 | 2026-09-05 | 采用 pipeline-ops 协作区（.agents/ + pipeline_state.json），与项目自有 coordination/ 并存并定义演进规则 | 用户指令"结构对齐 pipeline-ops"；根 AGENTS.md（规划者协议）不被覆盖，本文件只管协作流程 | 本次提交 |
 | 2026-09-05 | 不整体采纳 scaffold 的 .gitignore.recommended（删除该参考文件） | runs/ 下的 NPZ/CSV/JSON 是小体积验收证据，必须入库；.runtime/ 已被现有 .gitignore 排除 | 本次提交 + .gitignore |
 | 2026-09-05 | GitHub 远端建为 private | 研究代码默认最小可见性，用户可随时改公开 | gh repo create |
+| 2026-09-05 | 实现全自动化发车链（T06→T07→T08/G2包），campaign 增加 run_spec_campaign 与 launch_chain | 用户指令"构建全自动化流程，等发车指令"；T06/T07 用既有模块（STAGE_FILE_MAP），T08 的确定性部分（四情形/旧目标响应/确认集预注册规则）按计划 7-T08 实现，T09—T12 仍按门冻结不建空壳 | 本次提交 |
+| 2026-09-05 | 阶段票 issued_by 扩展为 {planner, user_direct_launch} | 根协议规定"用户负责派发"；用户"发车"指令即直接派发授权，票仍强制 hash 链/预算/禁训练字段；链启动时记录 issued_at_utc | 本次提交 |
+| 2026-09-05 | T07 票的 prerequisite_gate 字段由链在运行时从 T06 实际 gate 填充（对应计划"G1预先条件授权"）；直接用该票文件走 --ticket 会被校验拒绝 | gate hash 依赖 T06 运行结果，无法预写；运行时填充保持 hash 链完整 | 本次提交 |
+| 2026-09-05 | .gitignore 排除 runs/**/traces/*.npz 与 runs/_selftest_*/ | T07 轨迹约 260MB 不适合入库；验收票/JSON/CSV/报告仍入库，trace hash 由 gate 本地核验 | 本次提交 |
+| 2026-09-05 | gpu_preflight 只统计其他进程的显存占用（--query-compute-apps 按 PID 排除自身） | 同解释器内先前的 CUDA 上下文不应阻塞后续阶段；全量测试暴露此问题 | 本次提交 |

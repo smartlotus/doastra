@@ -312,8 +312,11 @@ def synthetic_run(run_dir: str, rows: list[dict], manifest: dict | None = None,
             arrays.update(traces[key])
         full = {k: r.get(k, "") for k in ROW_FIELDS}
         full.update(r)
+        cond = next((c for c in conditions if c["condition_id"] == r.get("condition_id")),
+                    {"condition_id": r.get("condition_id", ""), "kind": "?",
+                     "dx_m": 0.0, "dy_m": 0.0})
         doc = {"key": key, "key_sha256": fname, "row": full,
-               "initial_truth": {}, "seeds": {}, "condition": {}, "runtime_flags": {}}
+               "initial_truth": {}, "seeds": {}, "condition": cond, "runtime_flags": {}}
         tmp = rd / "episodes" / f"{fname}.json.tmp"
         tmp.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
         os.replace(tmp, rd / "episodes" / f"{fname}.json")

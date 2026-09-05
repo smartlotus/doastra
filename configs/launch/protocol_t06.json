@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "protocol_version": 1,
+  "protocol_id": "spatial_v1",
+  "campaign_id": "spatial_v1",
+  "stage_id": "T06_baseline",
+  "created_at_utc": "2026-09-05T05:40:00Z",
+  "description": "T06 baseline: 3 models x 20 seeds x 3 repeats x home = 180 episodes at 1000 steps. Per plan section 7-T06: per-model pilot first, no parameter tuning on deviations, home floor 0.50 pauses the chain (diagnostic trigger, not a deletion excuse).",
+  "model_variants_path": "C:\\Users\\28389\\Desktop\\doastra\\configs\\model_variants.json",
+  "model_specs": ["act_a0", "act_a2", "diffusion"],
+  "condition_specs": {
+    "builtin": "v1_26",
+    "select": ["home"]
+  },
+  "seeds": {
+    "env_seeds": [31000, 31001, 31002, 31003, 31004, 31005, 31006, 31007, 31008, 31009, 31010, 31011, 31012, 31013, 31014, 31015, 31016, 31017, 31018, 31019],
+    "inference_repeats": [1, 2, 3],
+    "train_seed_id": "author_unknown",
+    "inference_seed_base": 1000000,
+    "inference_seed_stride": 1000,
+    "inference_seed_formula": "base + stride*repeat + env_seed; same numbering for all models",
+    "bootstrap_seed": 73001
+  },
+  "max_steps": 1000,
+  "budget_hours": 12.0,
+  "output_root": "C:\\Users\\28389\\Desktop\\doastra\\runs",
+  "success_predicate": {
+    "pos_tol_m": 0.015,
+    "yaw_tol_deg": 5.0
+  },
+  "initial_predicate": {
+    "pos_tol_m": 0.015,
+    "yaw_tol_deg": 5.0
+  },
+  "metrics": {
+    "tau": 0.8,
+    "bootstrap_seed": 73001,
+    "bootstrap_resamples": 2000
+  },
+  "environment": {
+    "xml_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml",
+    "xml_sha256": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a",
+    "dataset_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht",
+    "render_width": 224,
+    "render_height": 224,
+    "device": "auto",
+    "mujoco_gl_note": "MUJOCO_GL must stay unset on Windows (glfw/wgl only); set by nothing in this project.",
+    "cache_mirror": {
+      "torchvision_resnet18_imagenet1k_v1": {
+        "file": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\cache\\torch\\hub\\checkpoints\\resnet18-f37072fd.pth",
+        "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "size_bytes": 46830571,
+        "origin": "C:\\Users\\28389\\.cache\\torch\\hub\\checkpoints\\resnet18-f37072fd.pth (read-only copy; origin untouched)",
+        "reason": "ACT vision_backbone requires ResNet18_Weights.IMAGENET1K_V1; TORCH_HOME is redirected into doastra."
+      }
+    }
+  },
+  "stage_runner": {
+    "baseline_report": true,
+    "home_floor": 0.5,
+    "screenshots": {
+      "enabled": false
+    },
+    "feasibility": {
+      "default": "confirmed_expert_demos",
+      "home": "confirmed_expert_demos"
+    }
+  }
+}

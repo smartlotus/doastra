@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "name": "spatial_v1_full_scan",
+  "created_at_utc": "2026-09-05T05:40:00Z",
+  "description": "Pre-registered launch chain: T06 baseline (180 eps) -> gate -> T07 spatial scan (1040 eps) -> gate -> T08 diagnostics + G2 packet + frozen confirmation set. Stops at G2 by contract (no training, no data collection, no real-machine work).",
+  "authorization": {
+    "issued_by": "user",
+    "required_command": "发车",
+    "note": "launch_chain refuses to run without the explicit user authorization flag; the flag is passed by the exec AI ONLY upon the user's 发车 command. Tickets become effective at that moment (issued_at_utc recorded at chain start)."
+  },
+  "governance": {
+    "budget_source": "tickets (plan section 4.2 values, not exec AI guesses)",
+    "on_gate_fail": "stop chain, keep all sealed evidence, write fault handoff",
+    "on_budget_exhausted": "stop launching after the current episode, mark PARTIAL, stop chain",
+    "t06_home_floor": 0.5,
+    "t07_ticket_gate_fields": "filled at runtime from T06's sealed gate_report.json (hash chain)"
+  },
+  "stages": [
+    {
+      "id": "T06",
+      "spec": "configs/launch/protocol_t06.json",
+      "ticket": "configs/launch/ticket_T06.json",
+      "prereq_gate": "configs/../runs/spatial_v1/20260905T050335Z-56bc8d80/gate_report.json",
+      "on_gate": "PASS_REQUIRED",
+      "stop_rules": [
+        {
+          "type": "home_point_estimate_below",
+          "threshold": 0.5,
+          "action": "PAUSE_CHAIN",
+          "rationale": "plan 7-T06 diagnostic trigger; no parameter tuning, no reruns"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "spec": "configs/launch/protocol_t07.json",
+      "ticket": "configs/launch/ticket_T07.json",
+      "prereq_gate": "runtime:T06",
+      "on_gate": "PASS_REQUIRED"
+    },
+    {
+      "id": "T08",
+      "action": "diagnostics_and_g2_packet",
+      "needs": "T07",
+      "also_needs": "T06",
+      "outputs": [
+        "runs/spatial_v1/g2_packet/G2_REVIEW_PACKET.md",
+        "runs/spatial_v1/g2_packet/confirmation_selection.json"
+      ],
+      "stop": "G2"
+    }
+  ],
+  "stop_after": "T08"
+}
