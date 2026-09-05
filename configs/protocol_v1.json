@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "protocol_version": 1,
+  "protocol_id": "spatial_v1",
+  "campaign_id": "spatial_v1",
+  "stage_id": "T05_nano",
+  "created_at_utc": "2026-09-05T04:00:00Z",
+  "description": "Protocol V1 spec for the T05 nano chain: 2 env seeds x 3 models x 3 steps x home = 6 episodes through the full load->env->record->verify->analyze chain. This is an end-to-end infrastructure proof, NOT a performance estimate. T06/T07 runs need their own stage tickets and must not be started from this spec.",
+  "model_variants_path": "C:\\Users\\28389\\Desktop\\doastra\\configs\\model_variants.json",
+  "model_specs": ["act_a0", "act_a2", "diffusion"],
+  "condition_specs": {
+    "builtin": "v1_26",
+    "select": ["home"]
+  },
+  "seeds": {
+    "env_seeds": [31000, 31001],
+    "inference_repeats": [1],
+    "train_seed_id": "author_unknown",
+    "inference_seed_base": 1000000,
+    "inference_seed_stride": 1000,
+    "inference_seed_formula": "base + stride*repeat + env_seed; same numbering for all models",
+    "condition_order_seed": 74001,
+    "bootstrap_seed": 73001
+  },
+  "max_steps": 3,
+  "budget_hours": 1.0,
+  "output_root": "C:\\Users\\28389\\Desktop\\doastra\\runs",
+  "success_predicate": {
+    "pos_tol_m": 0.015,
+    "yaw_tol_deg": 5.0,
+    "note": "Same predicate and tolerances as env.step / helper.check_xy_pose_match; dyaw returned by the old helper is folded and must not be used - full 0-180 deg error is recorded by spatial.env_adapter."
+  },
+  "initial_predicate": {
+    "pos_tol_m": 0.015,
+    "yaw_tol_deg": 5.0,
+    "note": "Applied at t0 after conditioning; initial-success rows are kept but excluded from the primary denominator."
+  },
+  "metrics": {
+    "tau": 0.8,
+    "bootstrap_seed": 73001,
+    "bootstrap_resamples": 2000,
+    "primary_metric": "first-reach 15mm & yaw<=5deg within max_steps among episodes not initial-success"
+  },
+  "environment": {
+    "xml_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml",
+    "dataset_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht",
+    "render_width": 224,
+    "render_height": 224,
+    "device": "auto",
+    "mujoco_gl_note": "MUJOCO_GL must stay unset on Windows (glfw/wgl only); set by nothing in this project."
+  },
+  "planned_stages_reference_not_runnable": {
+    "T06_baseline": {
+      "env_seeds": "31000-31019",
+      "inference_repeats": [1, 2, 3],
+      "models": ["act_a0", "act_a2", "diffusion"],
+      "max_episodes": 180,
+      "max_steps": 1000,
+      "max_wall_hours": 12,
+      "requires": "planner stage ticket"
+    },
+    "T07_scan": {
+      "conditions": "all 26",
+      "env_seeds": "32000-32019",
+      "inference_repeats": [1],
+      "models": ["act_a2", "diffusion"],
+      "max_episodes": 1040,
+      "max_steps": 1000,
+      "max_wall_hours": 24,
+      "requires": "planner stage ticket"
+    }
+  }
+}
