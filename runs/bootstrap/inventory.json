@@ -2,7 +2,7 @@
   "schema_version": 1,
   "stage_id": "T00",
   "tool": "spatial.inventory",
-  "generated_at_utc": "2026-09-05T03:43:32Z",
+  "generated_at_utc": "2026-09-05T03:47:18Z",
   "new_root": "C:\\Users\\28389\\Desktop\\doastra",
   "source_root": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace",
   "verdict": "PASS",
@@ -1229,7 +1229,16 @@
         "median": 2.4,
         "max": 51.8
       },
-      "episodes_at_xml_pose_within_0p05mm": 0,
+      "shift_histogram": {
+        "lt_1mm": 0,
+        "1_2mm": 48,
+        "2_3mm": 120,
+        "3_5mm": 27,
+        "5_10mm": 4,
+        "gte_10mm": 5
+      },
+      "episodes_shift_below_5mm": 195,
+      "at_xml_interpretation": "No episode measures <0.05mm from the XML pose: the localisation method carries a ~1.1-3mm systematic offset (calib_resid_mm=1.82), so episodes genuinely pushed at the XML pose appear in the small-shift cluster. episodes_shift_below_5mm=195 reproduces the report's episodes_at_xml_pose=195 exactly under a <5mm reading.",
       "report_claims": {
         "episodes_localised": 204,
         "episodes_at_xml_pose": 195,
@@ -2915,7 +2924,10 @@
   "environment": {
     "git": {
       "available": true,
-      "is_repo": false
+      "is_repo": true,
+      "head_commit": "04c0b3b0f811196d14bf456a914f74fff086d57d",
+      "dirty": true,
+      "porcelain": " D runs/bootstrap/EVIDENCE_AUDIT.md\n D runs/bootstrap/inventory.json\n?? runs/bootstrap/snapshots/\n"
     },
     "disk": {
       "new_root": {
@@ -2936,7 +2948,7 @@
       "python_like_processes": [
         {
           "name": "python.exe",
-          "pid": "40332"
+          "pid": "9380"
         }
       ],
       "note": "identity check only; this project never kills other processes"

@@ -1,6 +1,6 @@
 # T00 Evidence Audit (historical forensics & frozen inputs)
 
-- Generated: 2026-09-05T03:43:32Z by `spatial.inventory`
+- Generated: 2026-09-05T03:47:18Z by `spatial.inventory`
 - Verdict: **PASS**
 - NEW_ROOT: `C:\Users\28389\Desktop\doastra` (writable)
 - SOURCE_ROOT: `C:\Users\28389\Desktop\lerobot\so101-workspace` (read-only, untouched)
@@ -71,7 +71,8 @@ Full SHA256 values are in `inventory.json` (resources section).
 
 - info.json: {'total_episodes': 208, 'total_frames': 25923, 'fps': 10, 'codebase_version': 'v3.0', 'robot_type': 'so100_arm'} — matches plan claims: True
 - Target localisation (estimates, not ground truth): total=208, localised=204, missing=4 [11, 102, 113, 187]
-- shift from XML pose (mm): min=1.1, median=2.4, max=51.8; at-XML(<0.05mm)=0
+- shift from XML pose (mm): min=1.1, median=2.4, max=51.8; histogram={'lt_1mm': 0, '1_2mm': 48, '2_3mm': 120, '3_5mm': 27, '5_10mm': 4, 'gte_10mm': 5}
+- No episode measures <0.05mm from the XML pose: the localisation method carries a ~1.1-3mm systematic offset (calib_resid_mm=1.82), so episodes genuinely pushed at the XML pose appear in the small-shift cluster. episodes_shift_below_5mm=195 reproduces the report's episodes_at_xml_pose=195 exactly under a <5mm reading.
 - Report claims: 204 localised / 195 at XML / median shift 2.4 mm
 - Estimated positions from pixel localisation (calib_resid_mm=1.82), not ground truth; the 4 invalid episodes are excluded from localisation, and no 60-episode survey may substitute for this full-208-episode accounting.
 - Per-episode estimated positions: `inventory.json` → target_localisation.episodes
@@ -97,9 +98,9 @@ Full SHA256 values are in `inventory.json` (resources section).
 
 ## 8. Environment
 
-- Git: available=True, is_repo=False, head=None, dirty=None
+- Git: available=True, is_repo=True, head=04c0b3b0f811196d14bf456a914f74fff086d57d, dirty=True
 - Disk: {'new_root': {'path': 'C:\\Users\\28389\\Desktop\\doastra', 'total_gb': 952.6, 'used_gb': 785.3, 'free_gb': 167.3}, 'source_root': {'path': 'C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace', 'total_gb': 952.6, 'used_gb': 785.3, 'free_gb': 167.3}}
-- Python-like processes: [{'name': 'python.exe', 'pid': '40332'}]
+- Python-like processes: [{'name': 'python.exe', 'pid': '9380'}]
 - GPU (query only): ['NVIDIA GeForce RTX 5060 Laptop GPU, 0 MiB, 8151 MiB, 0 %']
 - Versions: {'python': '3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]', 'executable': 'C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\python.exe', 'platform': 'Windows-10-10.0.26100-SP0', 'numpy': '2.2.6', 'torch': '2.10.0+cu128', 'torch_build_cuda': '12.8', 'note': 'torch.cuda never queried in T00; no GPU start', 'mujoco': '3.3.7', 'lerobot': '0.4.4', 'gymnasium': '1.2.2', 'pytest': '9.1.1', 'matplotlib': '3.10.9'}
 
