@@ -93,16 +93,20 @@ def test_xml_fingerprint_mismatch_hard_stop(tmp_path):
 
 
 def test_fix_obs_batch_semantics_kept():
-    a = torch.zeros(1, 5)
-    b = torch.zeros(1, 3, 2)
-    obs = {"observation.state": a, "observation.images.cam_top": b, "other": torch.zeros(1, 2)}
-    out = PA.fix_obs_batch(obs, "act")
-    assert out["observation.state"].shape == (5,)
-    assert out["observation.images.cam_top"].shape == (1, 3, 2)  # batch-1 squeeze only for ndim>1 shape[1]==1
+    # Old-eval semantics, copied verbatim: squeeze(1) ONLY when an
+    # observation.* tensor has a singleton SECOND dim (e.g. a (1,1,5) state
+    # frame becomes (1,5)); everything else passes through unchanged.
+    state = torch.zeros(1, 1, 5)                    # frame+batch singleton -> squeezed
+    img = torch.zeros(1, 3, 224, 224)               # shape[1]=3 -> untouched
+    other = torch.zeros(1, 2)
+    out = PA.fix_obs_batch({"observation.state": state, "observation.images.cam_top": img,
+                            "other": other}, "act")
+    assert out["observation.state"].shape == (1, 5)
+    assert out["observation.images.cam_top"].shape == (1, 3, 224, 224)
     assert out["other"].shape == (1, 2)
-    obs2 = {"observation.state": torch.zeros(1, 5)}
+    obs2 = {"observation.state": torch.zeros(1, 1, 5)}
     out2 = PA.fix_obs_batch(obs2, "diffusion")
-    assert out2["observation.state"].shape == (1, 5)  # diffusion untouched
+    assert out2["observation.state"].shape == (1, 1, 5)  # diffusion untouched
 
 
 def test_policy_context_missing_raises():
