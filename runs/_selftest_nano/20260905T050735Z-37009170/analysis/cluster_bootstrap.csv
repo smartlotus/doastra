@@ -1,4 +1,0 @@
-ci_high,ci_low,condition_id,mean,model_variant,n_clusters,note
-,,home,,act_a0,2,single inference repeat; seed-cluster bootstrap not applicable
-,,home,,act_a2,2,single inference repeat; seed-cluster bootstrap not applicable
-,,home,,diffusion,2,single inference repeat; seed-cluster bootstrap not applicable

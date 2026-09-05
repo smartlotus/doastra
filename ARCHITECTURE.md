@@ -5,7 +5,7 @@
 > 研究合同的权威来源是规划者文档（AGENTS / README / ISOLATION_AND_LAYOUT /
 > IMPLEMENTATION_PLAN / STAGE_FILE_MAP / HANDOFF_TEMPLATES）+ 修订
 > `docs/decisions/PLAN_AMENDMENT_2_1_LITERATURE.md`，本文不取代它们。
-> 当前版本基线：Git `be69146`（R01 完成，187 项测试全绿）。
+> 当前版本基线：Git `f21317e`（**发射就绪**：T06/T07 用户已批、票与 launch_plan 冻结，等发车指令；188 项测试全绿）。
 
 ## 1. 总体架构：五层科研自动 Agent
 
@@ -112,10 +112,15 @@ L2 失败升级给人（故障交接包）。当前停在 R01 审查门：T06/T0
 | `configs/model_variants_v2.json` | 4 变体（含 act_step1_no_te）；三 ACT 变体同权重同指纹；step1 ≠ 历史 A1 身份注明 |
 | `configs/protocol_v2_nano.json` | R01 纳米 spec（16 集，已运行，gate PASS） |
 | `configs/protocol_v2_design.json` | **仅设计**：T06=240 / T07=1520 / T07M=780 预算与复用规则；结构上不可启动（无 spec 字段，campaign 拒发） |
+| `configs/launch/protocol_v2_t06.json` | **T06 冻结发射 spec**（用户 2026-09-05 直接批准）：home × 4 变体 × 20 seeds × 3 repeats × 1000 步 = 240 集，12h 上限，home<0.50 暂停链 |
+| `configs/launch/protocol_v2_t07.json` | **T07 冻结发射 spec**（用户批准解除 24h 上限）：v2_38 全 38 条件 × A2+Diffusion × 20 seeds × 1000 步 = 1520 集，budget 72h（最坏 ~59h + 裕量），条件置换 seed 74001、布局截图、轨迹选择 |
+| `configs/launch/ticket_T06.json` | T06 阶段票（issued_by=user_direct_launch，绑 T06 spec hash；前置 gate=R01 nano gate 的真实 hash；发车时生效并记录 issued_at_utc） |
+| `configs/launch/ticket_T07.json` | T07 阶段票（前置 gate 字段由链在运行时从 T06 实际 gate 填充——对应计划"G1 预先条件授权"；直接走 --ticket 会被拒） |
+| `configs/launch/launch_plan.json` | 发车链：T06 → gate → T07 → gate → T08（诊断+G2包+确认集冻结）→ **G2 停止**；含授权记录、中断恢复语义、时长预期（最坏 ~2.8 天）；T07M 未入链 |
 | `docs/decisions/` | 规划者文件：PLAN_AMENDMENT_2_1_LITERATURE.md、DISPATCH_R01_LITERATURE_ALIGNMENT.md |
 | `docs/literature/` | 规划者提供的外部文献摘要（转述，未独立核实） |
 | `docs/decisions/`、`data/derived/` 其余 | 按阶段启用（T09 派生数据等） |
-| `tests/spatial/`（14 文件，187 项） | 隔离/取证/条件/合同/环境/指标/策略/评估/验收/分析/编排/**阶段链/诊断/确认集/v2 增量**，含真实模型冒烟与故障注入 |
+| `tests/spatial/`（14 文件，188 项） | 隔离/取证/条件/合同/环境/指标/策略/评估/验收/分析/编排/阶段链/诊断/确认集/v2 增量，含真实模型冒烟与故障注入 |
 
 ## 3. 单集数据流
 
@@ -154,6 +159,9 @@ PushT 流水线实践，机制重合）；自 pipeline-ops 对齐轮起，协作
 ## 5. 当前状态与下一步
 
 - 已完成：T00—T05（G1 包）、R01 增量（修订 2.1：act_step1_no_te、object_shift/v2_38、16 集纳米 PASS）
-- 停在：R01 审查门——`R01_REVIEW_PACKET.md` 待规划者结合 G1 证据核查
-- 待票：T06（240）/ T07（1520，Diffusion 预算需先裁决）/ T07M（780，可选）
-- 票到位后的发射路径：`spatial.campaign --spec <冻结spec> --stage <T06|T07> --ticket <规划者票>`（launch_chain 机器已就绪，支持整链发射）
+- **用户批准（2026-09-05）**：T06 直接批准；T07 解除 24h 上限、按最坏 ~59h 设计（票面 72h）
+- **当前状态：发射就绪，等"发车"指令。** 发车后整链自动运行：T06（240 集，最坏 ~8h）→ gate → T07（1520 集，最坏 ~59h）→ gate → T08（诊断 + G2 包 + 确认集冻结，数分钟）→ **G2 停止**（不训练、不采集）
+- 中断恢复：重跑同一命令自动跳过 PASS 环节、从断点续跑（显式 key+hash 复用，零重复 key）；心跳每 60s 更新
+- 发射命令：`& .\scripts\launch.ps1 -Module spatial.campaign -ModuleArgs @('--launch-plan','C:\Users\28389\Desktop\doastra\configs\launch\launch_plan.json','--user-authorized')`
+- T07M（780，可选）未入链，需单独决策
+- 机器要求：发射期间保持开机与登录会话（GL 渲染需要真实桌面会话）
