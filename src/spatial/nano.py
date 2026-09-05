@@ -76,8 +76,13 @@ def _project_costs(timing: dict, nano_steps: int) -> dict:
             "fixed per-episode overhead, so they are rough bounds, not estimates of record",
             "episodes that never succeed run the FULL 1000 steps (timeout): failure-heavy "
             "conditions cost more than these projections suggest",
-            "A0 queue mode amortizes one forward over 6 env steps; the projection inherits "
-            "the nano-mode call pattern and may overstate A0 cost",
+            "queue-mode models (A0 and diffusion, n_action_steps=6) fill their queue with ONE "
+            "forward per episode at nano scale (3 steps < 6), so linear scaling OVERSTATES "
+            "their 1000-step cost by up to ~6x on the forward side; A2 (forward every step) "
+            "scales most faithfully",
+            "observed nano call pattern, 3-step episodes: A0 p95 ~18ms (forward) then ~2ms "
+            "pops; A2 every call ~20ms; diffusion first call ~1.6s (denoising chain) then "
+            "~2ms pops; the diffusion steady-state denoise cost dominates its 1000-step cost",
             "nano cannot serve as a precise cost estimate; T06's own first episodes refine it",
         ],
     }

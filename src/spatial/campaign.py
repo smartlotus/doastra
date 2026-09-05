@@ -398,3 +398,48 @@ def check_only(spec_path: str) -> dict:
         "expected_key_count": plan["expected_key_count"],
         "expected_keys": plan["expected_keys"],
     }
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI contract (plan section 6):
+      spatial.campaign --spec SPEC --check-only
+      spatial.campaign --spec SPEC --stage T05_nano
+      spatial.campaign --spec SPEC --stage T06 --ticket TICKET [--resume-from RUN]
+    Exit codes: 0 full PASS, 2 contract/fingerprint error, 3 budget/pause,
+    4 runtime fault."""
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(prog="spatial.campaign", description=__doc__)
+    parser.add_argument("--spec", required=True, help="absolute path to the frozen spec JSON")
+    parser.add_argument("--check-only", action="store_true",
+                        help="validate the spec and print the plan; run nothing")
+    parser.add_argument("--stage", default=None, help="stage id to dispatch (e.g. T05_nano)")
+    parser.add_argument("--ticket", default=None, help="planner-issued stage ticket JSON")
+    parser.add_argument("--resume-from", default=None,
+                        help="original run_id whose sealed episodes are reused")
+    args = parser.parse_args(argv)
+
+    try:
+        if args.check_only:
+            print(json.dumps(check_only(args.spec), ensure_ascii=False, indent=1))
+            return 0
+        if args.stage is None:
+            parser.error("--stage or --check-only is required")
+        result = dispatch_stage(args.spec, args.stage, args.ticket, args.resume_from)
+        print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
+        return int(result.get("exit_code", 4))
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"[spatial.campaign] contract error: {exc}", file=sys.stderr)
+        return 2
+    except RuntimeError as exc:
+        # lock conflicts and resource refusals are pauses, not faults
+        print(f"[spatial.campaign] paused: {exc}", file=sys.stderr)
+        return 3
+    except Exception as exc:  # noqa: BLE001
+        print(f"[spatial.campaign] runtime fault: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 4
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,69 @@
+{
+ "key": "1|act_a2|home|31000|1|author_unknown",
+ "key_sha256": "f9d1c52949dffd0b182688176ab3a9e9ab83274c284a214f3c1f3a7028d9798e",
+ "row": {
+  "protocol_version": 1,
+  "model_variant": "act_a2",
+  "condition_id": "home",
+  "env_seed": 31000,
+  "inference_repeat": 1,
+  "train_seed_id": "author_unknown",
+  "key": "1|act_a2|home|31000|1|author_unknown",
+  "success": false,
+  "initial_success": false,
+  "valid_for_primary": true,
+  "steps": 3,
+  "task_sim_time_s": 0.0,
+  "episode_wall_s": 0.0061163000063970685,
+  "policy_call_count": 3,
+  "policy_compute_ms_total": 0.16110000433400273,
+  "policy_latency_ms_p50": 0.03529999958118424,
+  "policy_latency_ms_p95": 0.09029000575537793,
+  "timeout": true,
+  "error_type": "",
+  "end_reason": "timeout",
+  "final_dx_m": -0.04999999999999999,
+  "final_dy_m": 0.0,
+  "final_dxy_m": 0.04999999999999999,
+  "final_yaw_error_deg": 5.7,
+  "coverage": 0.5,
+  "source_run": "20260905T045819Z-e25e8491",
+  "trace_sha256": "65dd3ffe9c2d8c29a2a1851aeab05ccdced756e213bf5eb2725b95e8c510f54a",
+  "trace_file": "f9d1c52949dffd0b182688176ab3a9e9ab83274c284a214f3c1f3a7028d9798e.npz"
+ },
+ "initial_truth": {
+  "initial_success": false,
+  "target_xy": [
+   0.25,
+   0.0
+  ],
+  "block_xy": [
+   0.2,
+   0.0
+  ],
+  "condition_id": "home"
+ },
+ "seeds": {
+  "protocol_version": 1,
+  "env_seed": 31000,
+  "inference_repeat": 1,
+  "inference_seed": 1032000,
+  "train_seed_id": "author_unknown",
+  "run_id": "20260905T045819Z-e25e8491"
+ },
+ "condition": {
+  "condition_id": "home",
+  "kind": "home",
+  "dx_m": 0.0,
+  "dy_m": 0.0
+ },
+ "runtime_flags": {
+  "torch_deterministic": false,
+  "cudnn_benchmark": false,
+  "cuda_available": true,
+  "device": "cpu"
+ },
+ "policy_forward_counting": "policy_call_count counts select_action invocations. ACT queue mode (A0) amortizes one network forward across n_action_steps env steps; temporal-ensemble mode (A2) forwards every step; diffusion runs its full denoising chain inside every select_action call.",
+ "error_detail": null,
+ "sealed_at_utc": "2026-09-05T04:58:19Z"
+}

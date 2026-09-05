@@ -1,0 +1,110 @@
+{
+ "schema_version": 1,
+ "run_id": "20260905T045820Z-39631df0",
+ "campaign_id": "_selftest_nano",
+ "stage_id": "T05_nano",
+ "started_at_utc": "2026-09-05T04:58:20Z",
+ "ended_at_utc": "2026-09-05T04:58:21Z",
+ "wall_s": 1.324,
+ "episodes_sealed": 6,
+ "episodes_expected": 6,
+ "gate_verdict": "PASS",
+ "verdict": "PASS",
+ "fault": null,
+ "exit_code": 0,
+ "timing_by_model": {
+  "act_a0": {
+   "episodes": 2,
+   "total_wall_s": 0.025916499995219056,
+   "policy_ms_sum": 0.2708000029087998,
+   "policy_calls": 6,
+   "policy_ms_per_call_mean": 0.0451333338181333
+  },
+  "act_a2": {
+   "episodes": 2,
+   "total_wall_s": 0.024838199999067,
+   "policy_ms_sum": 0.26440000510774553,
+   "policy_calls": 6,
+   "policy_ms_per_call_mean": 0.04406666751795759
+  },
+  "diffusion": {
+   "episodes": 2,
+   "total_wall_s": 0.020278399999369867,
+   "policy_ms_sum": 0.1706000039121136,
+   "policy_calls": 6,
+   "policy_ms_per_call_mean": 0.028433333985352267
+  }
+ },
+ "budget": {
+  "hours": 1.0,
+  "used_s": 1.324
+ },
+ "disk_usage_bytes": 64843,
+ "preflight": {
+  "checked_at_utc": "2026-09-05T04:58:20Z",
+  "available": true,
+  "busy": false,
+  "gpus": [
+   {
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "used_mib": 0,
+    "total_mib": 8151
+   }
+  ]
+ },
+ "projection_T06_T07": {
+  "per_model": {
+   "act_a0": {
+    "nano_episodes": 2,
+    "nano_mean_wall_s_per_episode": 0.013,
+    "policy_ms_per_call_mean": 0.05,
+    "est_1000step_episode_s": 4.3,
+    "est_T06_180ep_hours": 0.21,
+    "est_T07_520ep_hours": 0.62
+   },
+   "act_a2": {
+    "nano_episodes": 2,
+    "nano_mean_wall_s_per_episode": 0.012,
+    "policy_ms_per_call_mean": 0.04,
+    "est_1000step_episode_s": 4.1,
+    "est_T06_180ep_hours": 0.2,
+    "est_T07_520ep_hours": 0.59
+   },
+   "diffusion": {
+    "nano_episodes": 2,
+    "nano_mean_wall_s_per_episode": 0.01,
+    "policy_ms_per_call_mean": 0.03,
+    "est_1000step_episode_s": 3.4,
+    "est_T06_180ep_hours": 0.17,
+    "est_T07_520ep_hours": 0.49
+   }
+  },
+  "caveats": [
+   "nano episodes run 3 steps; projections scale linearly to 1000 steps and ignore fixed per-episode overhead, so they are rough bounds, not estimates of record",
+   "episodes that never succeed run the FULL 1000 steps (timeout): failure-heavy conditions cost more than these projections suggest",
+   "A0 queue mode amortizes one forward over 6 env steps; the projection inherits the nano-mode call pattern and may overstate A0 cost",
+   "nano cannot serve as a precise cost estimate; T06's own first episodes refine it"
+  ]
+ },
+ "analysis": {
+  "verdict": "PASS",
+  "output_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\analysis",
+  "summary_csv": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\analysis\\summary_by_condition.csv",
+  "axis_response_csv": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\analysis\\axis_response.csv",
+  "cluster_bootstrap_csv": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\analysis\\cluster_bootstrap.csv",
+  "paired_vs_home_csv": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\analysis\\paired_vs_home.csv",
+  "figures": [],
+  "report": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\analysis\\report.md",
+  "episodes_csv": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T045820Z-39631df0\\episodes.csv",
+  "counts": {
+   "expected": 6,
+   "observed": 6,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicate_keys": 0,
+   "error_episodes": 0,
+   "non_finite_fields": 0
+  }
+ },
+ "write_once_note": "terminal.json is written exactly once per attempt run"
+}

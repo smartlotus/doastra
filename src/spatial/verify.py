@@ -336,3 +336,27 @@ def synthetic_run(run_dir: str, rows: list[dict], manifest: dict | None = None,
     (rd / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
                                       encoding="utf-8")
     return rd
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI: spatial.verify --run-dir RUN  (plan section 6). Exit 0 PASS, 2 FAIL."""
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(prog="spatial.verify", description=__doc__)
+    parser.add_argument("--run-dir", required=True)
+    args = parser.parse_args(argv)
+    try:
+        gate = verify_run(args.run_dir)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"[spatial.verify] contract error: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:  # noqa: BLE001
+        print(f"[spatial.verify] runtime fault: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 4
+    print(json.dumps(gate, ensure_ascii=False, indent=1, default=str))
+    return 0 if gate["verdict"] == "PASS" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

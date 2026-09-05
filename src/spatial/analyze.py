@@ -414,3 +414,28 @@ def _render_report(rd: Path, gate: dict, manifest: dict, summary_rows: list[dict
     ap(f"- manifest: `{rd / 'manifest.json'}`")
     ap("")
     return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI: spatial.analyze --run-dir RUN --output-dir NEW_ANALYSIS_DIR."""
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(prog="spatial.analyze", description=__doc__)
+    parser.add_argument("--run-dir", required=True)
+    parser.add_argument("--output-dir", required=True)
+    args = parser.parse_args(argv)
+    try:
+        result = analyze_run(args.run_dir, args.output_dir)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"[spatial.analyze] contract error: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:  # noqa: BLE001
+        print(f"[spatial.analyze] runtime fault: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 4
+    print(json.dumps(result, ensure_ascii=False, indent=1, default=str))
+    return 0 if result.get("verdict") == "PASS" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

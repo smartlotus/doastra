@@ -1,0 +1,69 @@
+{
+ "key": "1|diffusion|home|31000|1|author_unknown",
+ "key_sha256": "f480e4312df8ee48b7d178f21180c72b31fe1435fa20aa1fddaebde7793cdf21",
+ "row": {
+  "protocol_version": 1,
+  "model_variant": "diffusion",
+  "condition_id": "home",
+  "env_seed": 31000,
+  "inference_repeat": 1,
+  "train_seed_id": "author_unknown",
+  "key": "1|diffusion|home|31000|1|author_unknown",
+  "success": false,
+  "initial_success": false,
+  "valid_for_primary": true,
+  "steps": 3,
+  "task_sim_time_s": 0.0,
+  "episode_wall_s": 0.00374290000036126,
+  "policy_call_count": 3,
+  "policy_compute_ms_total": 0.10739999561337754,
+  "policy_latency_ms_p50": 0.020499996026046574,
+  "policy_latency_ms_p95": 0.06685000189463608,
+  "timeout": true,
+  "error_type": "",
+  "end_reason": "timeout",
+  "final_dx_m": -0.04999999999999999,
+  "final_dy_m": 0.0,
+  "final_dxy_m": 0.04999999999999999,
+  "final_yaw_error_deg": 5.7,
+  "coverage": 0.5,
+  "source_run": "20260905T045818Z-496279f7",
+  "trace_sha256": "142b62346220afd4a5012f1b6f6efccc57b641dd2e095fc6e2c669d24c5d76fd",
+  "trace_file": "f480e4312df8ee48b7d178f21180c72b31fe1435fa20aa1fddaebde7793cdf21.npz"
+ },
+ "initial_truth": {
+  "initial_success": false,
+  "target_xy": [
+   0.25,
+   0.0
+  ],
+  "block_xy": [
+   0.2,
+   0.0
+  ],
+  "condition_id": "home"
+ },
+ "seeds": {
+  "protocol_version": 1,
+  "env_seed": 31000,
+  "inference_repeat": 1,
+  "inference_seed": 1032000,
+  "train_seed_id": "author_unknown",
+  "run_id": "20260905T045818Z-496279f7"
+ },
+ "condition": {
+  "condition_id": "home",
+  "kind": "home",
+  "dx_m": 0.0,
+  "dy_m": 0.0
+ },
+ "runtime_flags": {
+  "torch_deterministic": false,
+  "cudnn_benchmark": false,
+  "cuda_available": true,
+  "device": "cpu"
+ },
+ "policy_forward_counting": "policy_call_count counts select_action invocations. ACT queue mode (A0) amortizes one network forward across n_action_steps env steps; temporal-ensemble mode (A2) forwards every step; diffusion runs its full denoising chain inside every select_action call.",
+ "error_detail": null,
+ "sealed_at_utc": "2026-09-05T04:58:18Z"
+}

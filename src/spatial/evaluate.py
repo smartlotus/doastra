@@ -49,10 +49,13 @@ DEFAULT_POS_TOL_M = 0.015
 DEFAULT_YAW_TOL_DEG = 5.0
 
 FORWARD_COUNTING_NOTE = (
-    "policy_call_count counts select_action invocations. ACT queue mode "
-    "(A0) amortizes one network forward across n_action_steps env steps; "
-    "temporal-ensemble mode (A2) forwards every step; diffusion runs its "
-    "full denoising chain inside every select_action call.")
+    "policy_call_count counts select_action invocations, NOT network forwards. "
+    "ACT queue mode (A0) and the diffusion policy BOTH fill an action queue of "
+    "n_action_steps=6 with one network forward and then pop one action per step: "
+    "for them roughly 1 forward serves 6 select_action calls (the queue drains "
+    "once per episode after policy.reset). Temporal-ensemble mode (A2) forwards "
+    "on every single call. Per-call latencies therefore mix forward-heavy and "
+    "pop-only calls; see policy_latency_ms_p50/p95 for the split.")
 
 
 def make_key(seeds: dict, model_variant: str, condition: dict) -> str:
