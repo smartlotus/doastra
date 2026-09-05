@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "name": "spatial_v2_full_scan",
+  "created_at_utc": "2026-09-05T07:00:00Z",
+  "description": "Pre-registered launch chain approved by the user on 2026-09-05: T06 baseline (240 eps, 12h) -> gate -> T07 spatial scan (1520 eps, 72h cap per user budget override) -> gate -> T08 diagnostics + G2 packet + frozen confirmation set. Stops at G2 by contract (no training, no data collection, no real-machine work). T07M (780) remains optional and is NOT part of this chain (requires a separate decision).",
+  "authorization": {
+    "issued_by": "user",
+    "required_command": "发车",
+    "approval_record": "User approved T06 directly and lifted the T07 24h cap (worst-case ~59h design) on 2026-09-05; this launch_plan + tickets are the recorded form of that approval. The chain still refuses to start without the explicit --user-authorized flag passed upon the user's 发车 command.",
+    "resume": "If interrupted, re-running the SAME command resumes: PASS stages are skipped via campaign_state, partial stages resume-from their last run with explicit key+hash reuse; no duplicate keys."
+  },
+  "governance": {
+    "budget_source": "tickets (T06: plan 4.2/amendment 12h; T07: user override 72h cap for the ~59h worst-case design)",
+    "on_gate_fail": "stop chain, keep all sealed evidence, write fault handoff",
+    "on_budget_exhausted": "stop launching after the current episode, mark PARTIAL, stop chain",
+    "t06_home_floor": 0.5,
+    "t07_ticket_gate_fields": "filled at runtime from T06's sealed gate_report.json (hash chain)",
+    "timing_expectation": "T06 worst ~8h (likely less); T07 worst ~59h (Diffusion failure-dominated); T08 minutes. Total worst ~2.8 days unattended."
+  },
+  "stages": [
+    {
+      "id": "T06",
+      "spec": "configs/launch/protocol_v2_t06.json",
+      "ticket": "configs/launch/ticket_T06.json",
+      "prereq_gate": "runs/spatial_v1/20260905T083853Z-bb8a5778/gate_report.json",
+      "on_gate": "PASS_REQUIRED",
+      "stop_rules": [
+        {
+          "type": "home_point_estimate_below",
+          "threshold": 0.5,
+          "action": "PAUSE_CHAIN",
+          "rationale": "plan 7-T06 diagnostic trigger; no parameter tuning, no reruns"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "spec": "configs/launch/protocol_v2_t07.json",
+      "ticket": "configs/launch/ticket_T07.json",
+      "prereq_gate": "runtime:T06",
+      "on_gate": "PASS_REQUIRED"
+    },
+    {
+      "id": "T08",
+      "action": "diagnostics_and_g2_packet",
+      "needs": "T07",
+      "also_needs": "T06",
+      "outputs": [
+        "runs/spatial_v1/g2_packet/G2_REVIEW_PACKET.md",
+        "runs/spatial_v1/g2_packet/confirmation_selection.json"
+      ],
+      "stop": "G2"
+    }
+  ],
+  "stop_after": "T08"
+}

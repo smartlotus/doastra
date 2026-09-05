@@ -19,6 +19,7 @@ import torch
 from spatial import campaign as C
 from spatial import evaluate as EV
 from spatial.isolation import NEW_ROOT
+from spatial.conditions import BUILTIN_SET_ID_V2
 
 SELFTEST = "_selftest_chain"
 
@@ -330,3 +331,19 @@ def test_chain_runs_through_passing_stages(tmp_path, seams):
     assert res["exit_code"] == 0 and res["chain_fault"] is None
     assert [r["stage_id"] for r in res["results"]] == ["D06", "D07"]
     assert all(r["gate_verdict"] == "PASS" for r in res["results"])
+
+
+def test_condition_order_seed_accepted_under_seeds(tmp_path, seams):
+    """condition_order_seed may live under spec.seeds (protocol_v2_t07 shape)
+    or at spec top level; both must drive the permutation and the manifest."""
+    spec, spec_path = make_spec(tmp_path, "T07_seeds")
+    spec["condition_specs"] = {"builtin": BUILTIN_SET_ID_V2}
+    spec["seeds"]["condition_order_seed"] = 74001
+    spec_path.write_text(json.dumps(spec), encoding="utf-8")
+    res = C.run_spec_campaign(str(spec_path), ticket=make_ticket(spec_path, "T07_seeds"),
+                              deps=fake_deps())
+    m = json.loads((Path(res["run_dir"]) / "manifest.json").read_text(encoding="utf-8"))
+    assert m["condition_order_seed"] == 74001
+    assert m["condition_execution_order"] is not None
+    assert sorted(m["condition_execution_order"]) == sorted(
+        r["condition_id"] for r in __import__("spatial.conditions", fromlist=["x"]).build_v2_conditions())

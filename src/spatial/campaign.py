@@ -461,8 +461,10 @@ def _campaign_deps() -> dict:
 def _execution_order(spec: dict, plan: dict) -> tuple[list[dict], list[str] | None]:
     """Episode execution order. When the spec pins a condition-order seed
     (plan T07: fixed 74001), the CONDITION visit order is permuted deterministically
-    so large shifts are not all at the end; keys themselves never change."""
-    order_seed = spec.get("condition_order_seed")
+    so large shifts are not all at the end; keys themselves never change.
+    The seed may live at spec top level or under seeds (both accepted)."""
+    order_seed = spec.get("condition_order_seed",
+                          spec.get("seeds", {}).get("condition_order_seed"))
     if order_seed is None:
         return plan["episodes"], None
     import random
@@ -616,7 +618,8 @@ def run_spec_campaign(spec_path: str, ticket: dict | None = None, deps: dict | N
         "budget_enforced_s": budget_s,
         "ticket": {k: v for k, v in (ticket or {}).items()
                    if k not in ("notes",)},
-        "condition_order_seed": spec.get("condition_order_seed"),
+        "condition_order_seed": spec.get("condition_order_seed",
+                                         spec.get("seeds", {}).get("condition_order_seed")),
         "condition_execution_order": cond_order,
         "environment": {
             "xml_path": spec["environment"]["xml_path"],

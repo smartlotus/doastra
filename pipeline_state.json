@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "doastra",
-  "updated_at": "2026-09-05T08:43:39Z",
-  "updated_by": "ZCode (exec AI, R01)",
+  "updated_at": "2026-09-05T09:07:29Z",
+  "updated_by": "ZCode (exec AI)",
   "paused": true,
   "active_owner": null,
   "owner_note": "active_owner+start_time 标记当前重型任务持有者；重资源任务（GPU训练/评估）全局串行。paused=true：G1 决策门，等待规划者审查后签发 T06 阶段票。",
@@ -122,21 +122,23 @@
     {
       "id": "T06",
       "name": "新seed基线与重复稳定性（修订2.1：4变体，240集，需阶段票）",
-      "status": "BLOCKED",
+      "status": "PENDING",
       "gate_criteria": "BASELINE_REPORT.md + 240条记录 + gate；home点估计<.50触发技术复核暂停",
       "run_id": null,
       "run_dir": null,
       "gate_report": null,
       "attempts": 0,
-      "last_error": "等待G1阶段票（campaign对无票T06+拒绝执行）",
+      "last_error": null,
       "depends_on": [
         "G1"
-      ]
+      ],
+      "spec": "configs/launch/protocol_v2_t06.json",
+      "ticket": "configs/launch/ticket_T06.json"
     },
     {
       "id": "T07",
       "name": "配对空间扫描（修订2.1：38条件x2模型x20seed=1520集，需阶段票）",
-      "status": "BLOCKED",
+      "status": "PENDING",
       "gate_criteria": "逐条件成功率/Wilson区间/有符号终点响应；可行性标注；预算<=24h",
       "run_id": null,
       "run_dir": null,
@@ -145,7 +147,9 @@
       "last_error": null,
       "depends_on": [
         "T06"
-      ]
+      ],
+      "spec": "configs/launch/protocol_v2_t07.json",
+      "ticket": "configs/launch/ticket_T07.json"
     },
     {
       "id": "T08",
@@ -225,7 +229,7 @@
       "run_dir": null,
       "gate_report": null,
       "attempts": 0,
-      "last_error": "G1单独决策，不自动追加",
+      "last_error": "可选环节，未纳入发车链（需单独决策）",
       "depends_on": [
         "G1"
       ]
@@ -254,5 +258,13 @@
   "notes": "写权限：仅编排器（读-改-写，原子替换）。其他进程/Agent 只读。T06以后无票拒绝执行（IMPLEMENTATION_PLAN 5-T05；campaign.dispatch_stage 已实现并测试）。",
   "amendments": [
     "docs/decisions/PLAN_AMENDMENT_2_1_LITERATURE.md"
-  ]
+  ],
+  "user_approvals": {
+    "date": "2026-09-05",
+    "approvals": [
+      "T06 直接批准（240集/12h上限）",
+      "T07 批准并解除24h上限（按最坏59h设计，票面72h含裕量）"
+    ],
+    "launch_command_pending": "发车"
+  }
 }
