@@ -1,0 +1,16 @@
+{
+ "schema_version": 1,
+ "tool": "spatial.inventory --recheck",
+ "baseline": "C:\\Users\\28389\\Desktop\\doastra\\runs\\bootstrap\\inventory.json",
+ "generated_at_utc": "2026-09-05T05:06:42Z",
+ "verdict": "PASS",
+ "missing": [],
+ "hash_drift": [],
+ "snapshot_drift": [],
+ "new_cache_like_writes": [],
+ "notes": [
+  "hash changes in the shared read-only tree are reported as input drift; expected hashes are NOT auto-updated",
+  "the snapshot covers only the declared scope dirs, never the whole old tree",
+  "loads during T00-T05 runs used -B + PYTHONDONTWRITEBYTECODE=1; any new .pyc under the declared old-source dirs would appear here as a snapshot diff and FAIL the recheck"
+ ]
+}

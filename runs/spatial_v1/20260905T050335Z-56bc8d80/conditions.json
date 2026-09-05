@@ -1,0 +1,11 @@
+{
+ "schema_version": 1,
+ "conditions": [
+  {
+   "condition_id": "home",
+   "kind": "home",
+   "dx_m": 0.0,
+   "dy_m": 0.0
+  }
+ ]
+}

@@ -4,65 +4,66 @@ Loading weights from local directory
 {
  "exit_code": 0,
  "verdict": "PASS",
- "run_id": "20260905T045907Z-3e6f4da1",
- "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\spatial_v1\\20260905T045907Z-3e6f4da1",
+ "run_id": "20260905T050335Z-56bc8d80",
+ "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\spatial_v1\\20260905T050335Z-56bc8d80",
  "gate_verdict": "PASS",
  "episodes_sealed": 6,
  "episodes_expected": 6,
  "timing": {
   "act_a0": {
    "episodes": 2,
-   "total_wall_s": 0.10165030000644038,
-   "policy_ms_sum": 47.99170000478625,
+   "total_wall_s": 0.1080431000009412,
+   "policy_ms_sum": 50.174699987110216,
    "policy_calls": 6,
-   "policy_ms_per_call_mean": 7.9986166674643755
+   "policy_ms_per_call_mean": 8.362449997851703
   },
   "act_a2": {
    "episodes": 2,
-   "total_wall_s": 0.1723271000009845,
-   "policy_ms_sum": 121.40269998053554,
+   "total_wall_s": 0.16384159999870462,
+   "policy_ms_sum": 118.55290002131369,
    "policy_calls": 6,
-   "policy_ms_per_call_mean": 20.233783330089256
+   "policy_ms_per_call_mean": 19.75881667021895
   },
   "diffusion": {
    "episodes": 2,
-   "total_wall_s": 3.687170800003514,
-   "policy_ms_sum": 3641.618699999526,
+   "total_wall_s": 3.6779452999981004,
+   "policy_ms_sum": 3637.2607000012067,
    "policy_calls": 6,
-   "policy_ms_per_call_mean": 606.936449999921
+   "policy_ms_per_call_mean": 606.2101166668677
   }
  },
  "projection": {
   "per_model": {
    "act_a0": {
     "nano_episodes": 2,
-    "nano_mean_wall_s_per_episode": 0.051,
-    "policy_ms_per_call_mean": 8.0,
-    "est_1000step_episode_s": 16.9,
-    "est_T06_180ep_hours": 0.84,
-    "est_T07_520ep_hours": 2.44
+    "nano_mean_wall_s_per_episode": 0.054,
+    "policy_ms_per_call_mean": 8.36,
+    "est_1000step_episode_s": 18.0,
+    "est_T06_180ep_hours": 0.9,
+    "est_T07_520ep_hours": 2.6
    },
    "act_a2": {
     "nano_episodes": 2,
-    "nano_mean_wall_s_per_episode": 0.086,
-    "policy_ms_per_call_mean": 20.23,
-    "est_1000step_episode_s": 28.7,
-    "est_T06_180ep_hours": 1.44,
-    "est_T07_520ep_hours": 4.15
+    "nano_mean_wall_s_per_episode": 0.082,
+    "policy_ms_per_call_mean": 19.76,
+    "est_1000step_episode_s": 27.3,
+    "est_T06_180ep_hours": 1.36,
+    "est_T07_520ep_hours": 3.94
    },
    "diffusion": {
     "nano_episodes": 2,
-    "nano_mean_wall_s_per_episode": 1.844,
-    "policy_ms_per_call_mean": 606.94,
-    "est_1000step_episode_s": 614.5,
-    "est_T06_180ep_hours": 30.73,
-    "est_T07_520ep_hours": 88.76
+    "nano_mean_wall_s_per_episode": 1.839,
+    "policy_ms_per_call_mean": 606.21,
+    "est_1000step_episode_s": 613.0,
+    "est_T06_180ep_hours": 30.65,
+    "est_T07_520ep_hours": 88.54
    }
   },
   "caveats": [
    "nano episodes run 3 steps; projections scale linearly to 1000 steps and ignore fixed per-episode overhead, so they are rough bounds, not estimates of record",
    "episodes that never succeed run the FULL 1000 steps (timeout): failure-heavy conditions cost more than these projections suggest",
-   "A0 queue mode amortizes one forward over 6 env steps; the projection inherits the nano-mode call pattern and may overstate A0 cost",
+   "queue-mode models (A0 and diffusion, n_action_steps=6) fill their queue with ONE forward per episode at nano scale (3 steps < 6), so linear scaling OVERSTATES their 1000-step cost by up to ~6x on the forward side; A2 (forward every step) scales most faithfully",
+   "observed nano call pattern, 3-step episodes: A0 p95 ~18ms (forward) then ~2ms pops; A2 every call ~20ms; diffusion first call ~1.6s (denoising chain) then ~2ms pops; the diffusion steady-state denoise cost dominates its 1000-step cost",
    "nano cannot serve as a precise cost estimate; T06's own first episodes refine it"
   ]
  },

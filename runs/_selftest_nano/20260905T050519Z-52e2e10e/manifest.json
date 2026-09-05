@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "run_id": "20260905T050519Z-52e2e10e",
+ "campaign_id": "_selftest_nano",
+ "stage_id": "T05_nano",
+ "created_at_utc": "2026-09-05T05:05:18Z",
+ "resume_from_run": null,
+ "resume_note": null,
+ "resumed_sealed_keys": {},
+ "spec_path": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\tmp\\pytest-of-28389\\pytest-29\\test_nano_fault_injection_then0\\nano_spec.json",
+ "spec_sha256": "91f6b353de207bcef4e4015a5937d20e8d3c58435e14dc4aed68b4d626a900a6",
+ "protocol_version": 1,
+ "expected_keys": [
+  "1|act_a0|home|31000|1|author_unknown",
+  "1|act_a0|home|31001|1|author_unknown",
+  "1|act_a2|home|31000|1|author_unknown",
+  "1|act_a2|home|31001|1|author_unknown",
+  "1|diffusion|home|31000|1|author_unknown",
+  "1|diffusion|home|31001|1|author_unknown"
+ ],
+ "expected_key_count": 6,
+ "models": [
+  {
+   "policy_type": "act",
+   "checkpoint_path": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\tmp\\pytest-of-28389\\pytest-29\\test_nano_fault_injection_then0\\fake_final_model",
+   "inference": {
+    "n_action_steps": 6,
+    "temporal_ensemble_coeff": null
+   },
+   "train_seed_id": "author_unknown",
+   "fingerprints": {
+    "model.safetensors": "05a39a4cac1f24d0033a008df0243f9fd985da19d2b3756eb36a53c9706dab19",
+    "config.json": "f925d9a8a3c2a857b1d42b6f31bd45b603d47a99214017d06677a4cfc5f7ddc0"
+   },
+   "variant_id": "act_a0"
+  },
+  {
+   "policy_type": "act",
+   "checkpoint_path": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\tmp\\pytest-of-28389\\pytest-29\\test_nano_fault_injection_then0\\fake_final_model",
+   "inference": {
+    "n_action_steps": 1,
+    "temporal_ensemble_coeff": 0.01
+   },
+   "train_seed_id": "author_unknown",
+   "fingerprints": {
+    "model.safetensors": "05a39a4cac1f24d0033a008df0243f9fd985da19d2b3756eb36a53c9706dab19",
+    "config.json": "f925d9a8a3c2a857b1d42b6f31bd45b603d47a99214017d06677a4cfc5f7ddc0"
+   },
+   "variant_id": "act_a2"
+  },
+  {
+   "policy_type": "diffusion",
+   "checkpoint_path": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\tmp\\pytest-of-28389\\pytest-29\\test_nano_fault_injection_then0\\fake_final_model",
+   "inference": {},
+   "train_seed_id": "author_unknown",
+   "fingerprints": {
+    "model.safetensors": "05a39a4cac1f24d0033a008df0243f9fd985da19d2b3756eb36a53c9706dab19",
+    "config.json": "f925d9a8a3c2a857b1d42b6f31bd45b603d47a99214017d06677a4cfc5f7ddc0"
+   },
+   "variant_id": "diffusion"
+  }
+ ],
+ "conditions_sha256": "c97ce5c15e9738d17f22f8d781e3672dd98e96a0ea975b1072fb955b2eb35e93",
+ "seeds": {
+  "env_seeds": [
+   31000,
+   31001
+  ],
+  "inference_repeats": [
+   1
+  ],
+  "train_seed_id": "author_unknown",
+  "inference_seed_base": 1000000,
+  "inference_seed_stride": 1000
+ },
+ "max_steps": 3,
+ "budget_hours": 1.0,
+ "environment": {
+  "xml_path": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\tmp\\pytest-of-28389\\pytest-29\\test_nano_fault_injection_then0\\human_env.xml",
+  "xml_sha256": null,
+  "dataset_path": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\tmp\\pytest-of-28389\\pytest-29\\test_nano_fault_injection_then0\\so100-pusht",
+  "device_requested": "auto"
+ },
+ "code": {
+  "spatial_version": "0.1.0",
+  "git": {
+   "available": true,
+   "is_repo": true,
+   "head_commit": "cbefa85780fd444ac497916e6326f4694e8eee0e",
+   "dirty": true,
+   "porcelain": " M runs/_selftest_nano/campaign_state.json\n M runs/spatial_v1/g1_evidence/nano_run_output.json\n M src/spatial/inventory.py\n?? runs/_selftest_nano/20260905T050519Z-52e2e10e/\n?? runs/spatial_v1/20260905T050335Z-56bc8d80/\n?? runs/spatial_v1/campaign_state.json\n"
+  }
+ },
+ "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+ "torch": "2.10.0+cu128",
+ "plan_fingerprint": "358709c890636e15447439f053ca88c86fb51e8530d308731d7fe27979be0466"
+}

@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "run_id": "20260905T050335Z-56bc8d80",
+ "campaign_id": "spatial_v1",
+ "stage_id": "T05_nano",
+ "created_at_utc": "2026-09-05T05:03:34Z",
+ "resume_from_run": null,
+ "resume_note": null,
+ "resumed_sealed_keys": {},
+ "spec_path": "C:\\Users\\28389\\Desktop\\doastra\\configs\\protocol_v1.json",
+ "spec_sha256": "37a2c9245603fe685f65786e40334c4472991bffbff65aef9e3580da893bf8ce",
+ "protocol_version": 1,
+ "expected_keys": [
+  "1|act_a0|home|31000|1|author_unknown",
+  "1|act_a0|home|31001|1|author_unknown",
+  "1|act_a2|home|31000|1|author_unknown",
+  "1|act_a2|home|31001|1|author_unknown",
+  "1|diffusion|home|31000|1|author_unknown",
+  "1|diffusion|home|31001|1|author_unknown"
+ ],
+ "expected_key_count": 6,
+ "models": [
+  {
+   "policy_type": "act",
+   "checkpoint_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\01-new-stage\\training\\act\\checkpoints_2026-08-27_23-14\\final_model",
+   "inference": {
+    "n_action_steps": 6,
+    "temporal_ensemble_coeff": null
+   },
+   "train_seed_id": "author_unknown",
+   "fingerprints": {
+    "model.safetensors": "3a8218ade8800edaf03f92be53caaaa8d7e653ef202f7acaf6a89a1323d9ab3d",
+    "config.json": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29"
+   },
+   "note": "Original ACT configuration (queue of 6 actions).",
+   "variant_id": "act_a0"
+  },
+  {
+   "policy_type": "act",
+   "checkpoint_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\01-new-stage\\training\\act\\checkpoints_2026-08-27_23-14\\final_model",
+   "inference": {
+    "n_action_steps": 1,
+    "temporal_ensemble_coeff": 0.01
+   },
+   "train_seed_id": "author_unknown",
+   "fingerprints": {
+    "model.safetensors": "3a8218ade8800edaf03f92be53caaaa8d7e653ef202f7acaf6a89a1323d9ab3d",
+    "config.json": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29"
+   },
+   "note": "A2: per-step prediction with temporal ensembling (coefficient 0.01, chunk 16). Same weights as act_a0; never saved back to the checkpoint directory.",
+   "variant_id": "act_a2"
+  },
+  {
+   "policy_type": "diffusion",
+   "checkpoint_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion",
+   "inference": {},
+   "train_seed_id": "author_unknown",
+   "fingerprints": {
+    "model.safetensors": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "config.json": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527"
+   },
+   "note": "Author-pretrained checkpoint, DDPM num_train_timesteps=100 with num_inference_steps=null -> 100 denoising steps at inference (checkpoint config used as-is, no overrides).",
+   "variant_id": "diffusion"
+  }
+ ],
+ "conditions_sha256": "c97ce5c15e9738d17f22f8d781e3672dd98e96a0ea975b1072fb955b2eb35e93",
+ "seeds": {
+  "env_seeds": [
+   31000,
+   31001
+  ],
+  "inference_repeats": [
+   1
+  ],
+  "train_seed_id": "author_unknown",
+  "inference_seed_base": 1000000,
+  "inference_seed_stride": 1000,
+  "inference_seed_formula": "base + stride*repeat + env_seed; same numbering for all models",
+  "condition_order_seed": 74001,
+  "bootstrap_seed": 73001
+ },
+ "max_steps": 3,
+ "budget_hours": 1.0,
+ "environment": {
+  "xml_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml",
+  "xml_sha256": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a",
+  "dataset_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht",
+  "device_requested": "auto"
+ },
+ "code": {
+  "spatial_version": "0.1.0",
+  "git": {
+   "available": true,
+   "is_repo": true,
+   "head_commit": "cbefa85780fd444ac497916e6326f4694e8eee0e",
+   "dirty": true,
+   "porcelain": " M runs/spatial_v1/g1_evidence/nano_run_output.json\n?? runs/spatial_v1/20260905T050335Z-56bc8d80/\n"
+  }
+ },
+ "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+ "torch": "2.10.0+cu128",
+ "plan_fingerprint": "358709c890636e15447439f053ca88c86fb51e8530d308731d7fe27979be0466"
+}

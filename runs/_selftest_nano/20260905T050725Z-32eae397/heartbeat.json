@@ -1,0 +1,8 @@
+{
+ "pid": 32564,
+ "utc": "2026-09-05T05:07:32Z",
+ "episodes_done": 2,
+ "episodes_total": 6,
+ "last_episode_key": "1|act_a0|home|31001|1|author_unknown",
+ "note": "heartbeat is a liveness signal, not a completion record"
+}

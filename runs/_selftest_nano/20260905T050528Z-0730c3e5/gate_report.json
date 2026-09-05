@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "run_id": "20260905T050528Z-0730c3e5",
+ "campaign_id": "_selftest_nano",
+ "stage_id": "T05_nano",
+ "verdict": "PASS",
+ "violations": [],
+ "counts": {
+  "expected": 4,
+  "observed": 4,
+  "missing": 0,
+  "unexpected": 0,
+  "duplicate_keys": 0,
+  "error_episodes": 0,
+  "non_finite_fields": 0
+ },
+ "per_condition": {
+  "home": {
+   "kind": "home",
+   "n_raw": 4,
+   "n_valid": 4,
+   "success_valid": 0,
+   "initial_success": 0,
+   "errors": 0,
+   "timeouts": 4
+  }
+ },
+ "conditions_hash_ok": true,
+ "episodes_csv": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T050528Z-0730c3e5\\episodes.csv",
+ "checked_at_utc": "2026-09-05T05:05:28Z",
+ "verdict_note": "PASS means the run is COMPLETE and internally consistent; it makes no claim about policy performance. Zero-success conditions with complete data PASS."
+}

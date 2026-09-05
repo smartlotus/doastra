@@ -1,0 +1,20 @@
+{
+ "schema_version": 1,
+ "campaign_id": "spatial_v1",
+ "stage_status": {
+  "T05_nano": {
+   "last_run_id": "20260905T050335Z-56bc8d80",
+   "last_verdict": "PASS"
+  }
+ },
+ "runs": [
+  {
+   "run_id": "20260905T050335Z-56bc8d80",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\spatial_v1\\20260905T050335Z-56bc8d80",
+   "recorded_at_utc": "2026-09-05T05:04:00Z",
+   "exit_code": 0
+  }
+ ]
+}

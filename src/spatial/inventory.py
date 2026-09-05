@@ -901,17 +901,125 @@ def render_evidence_audit(inv: dict) -> str:
     return "\n".join(lines)
 
 
+def recheck_isolation(baseline_inventory_path: Path) -> dict:
+    """T05 isolation re-check: re-hash every declared resource and re-snapshot
+    the declared scope dirs, then compare against the T00 baseline inventory.
+
+    Hash drift is REPORTED as input drift, never silently accepted (other
+    research may share the read-only tree). Snapshot diffs are checked for new
+    .pyc / log / cache files in the old declared dirs.
+    """
+    assert_runtime_isolated()
+    baseline = json.loads(baseline_inventory_path.read_text(encoding="utf-8"))
+    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    resources_now = {}
+    hash_drift = []
+    missing = []
+    for key, spec in load_resources()["resources"].items():
+        p = Path(spec["path"])
+        rec = {"path": str(p), "exists": p.exists()}
+        if not p.exists():
+            missing.append(f"{key}: {p}")
+            resources_now[key] = rec
+            continue
+        if p.is_file():
+            rec["sha256"] = sha256_file(p)
+        elif p.is_dir():
+            rec["files"] = {rel: v["sha256"] for rel, v in hash_tree(p).items()}
+        resources_now[key] = rec
+
+    for key, rec in resources_now.items():
+        old = baseline.get("resources", {}).get(key, {})
+        if not rec.get("exists"):
+            continue
+        if "sha256" in rec:
+            if old.get("sha256") != rec["sha256"]:
+                hash_drift.append({"resource": key, "kind": "file",
+                                   "baseline": old.get("sha256"), "current": rec["sha256"]})
+        elif "files" in rec:
+            old_files = old.get("files", {})
+
+            def _h(v):
+                # baseline tree entries are {"sha256": ..., "size": ...}; current are strings
+                return v.get("sha256") if isinstance(v, dict) else v
+
+            for rel, h in rec["files"].items():
+                if _h(old_files.get(rel)) != h:
+                    hash_drift.append({"resource": key, "kind": "file", "file": rel,
+                                       "baseline": _h(old_files.get(rel)), "current": h})
+            for rel in sorted(set(old_files) - set(rec["files"])):
+                hash_drift.append({"resource": key, "kind": "file", "file": rel,
+                                   "baseline": _h(old_files[rel]), "current": None,
+                                   "note": "file removed from tree"})
+
+    snapshot_drift = []
+    new_cache_like = []
+    # the baseline keeps full snapshots in runs/bootstrap/snapshots/scope_before.json
+    before_path = baseline_inventory_path.parent / "snapshots" / "scope_before.json"
+    if before_path.exists():
+        before = json.loads(before_path.read_text(encoding="utf-8"))
+        for name, path in SNAPSHOT_SCOPE.items():
+            if name not in before:
+                continue
+            after = snapshot_tree(path)
+            diffs = diff_snapshots(before[name], after)
+            for d in diffs:
+                snapshot_drift.append(f"{name}: {d}")
+                lowered = d.lower()
+                if (".pyc" in lowered or "__pycache__" in lowered or "log" in lowered
+                        or "lock" in lowered or "cache" in lowered):
+                    new_cache_like.append(f"{name}: {d}")
+
+    verdict = "PASS" if not (missing or hash_drift or snapshot_drift) else \
+        ("FAIL" if missing or new_cache_like else "PASS_WITH_INPUT_DRIFT")
+    return {
+        "schema_version": 1,
+        "tool": "spatial.inventory --recheck",
+        "baseline": str(baseline_inventory_path),
+        "generated_at_utc": now_utc,
+        "verdict": verdict,
+        "missing": missing,
+        "hash_drift": hash_drift,
+        "snapshot_drift": snapshot_drift,
+        "new_cache_like_writes": new_cache_like,
+        "notes": [
+            "hash changes in the shared read-only tree are reported as input drift; "
+            "expected hashes are NOT auto-updated",
+            "the snapshot covers only the declared scope dirs, never the whole old tree",
+            "loads during T00-T05 runs used -B + PYTHONDONTWRITEBYTECODE=1; any new "
+            ".pyc under the declared old-source dirs would appear here as a snapshot "
+            "diff and FAIL the recheck",
+        ],
+    }
+
+
 # --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog=TOOL, description=__doc__)
-    parser.add_argument("--output-root", required=True,
+    parser.add_argument("--output-root", default=None,
                         help="absolute path under doastra for the inventory outputs")
     parser.add_argument("--resources", default=None,
                         help="optional resources.json override (tests)")
+    parser.add_argument("--recheck", default=None, metavar="BASELINE_INVENTORY_JSON",
+                        help="re-hash declared resources and compare against the "
+                             "T00 baseline (T05 isolation re-check)")
     args = parser.parse_args(argv)
 
+    if args.recheck:
+        out_root = resolve_output(args.output_root or
+                                  str(NEW_ROOT / "runs" / "spatial_v1" / "g1_evidence"))
+        report = recheck_isolation(Path(args.recheck))
+        out_root.mkdir(parents=True, exist_ok=True)
+        out_path = out_root / "isolation_recheck.json"
+        out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[{TOOL}] recheck verdict={report['verdict']} report={out_path}")
+        return 0 if report["verdict"] in ("PASS", "PASS_WITH_INPUT_DRIFT") else 2
+
+    if not args.output_root:
+        parser.error("--output-root is required (or use --recheck BASELINE)")
     try:
         out_root = resolve_output(args.output_root)
     except IsolationError as exc:
