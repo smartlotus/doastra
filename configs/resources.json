@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-09-05T00:00:00Z",
+  "description": "Doastra read-only resource manifest. Every path is pinned and must exist; missing entries are a hard error. No auto-discovery, no 'latest' lookups.",
+  "new_root": "C:\\Users\\28389\\Desktop\\doastra",
+  "source_root": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace",
+  "python_interpreter": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\python.exe",
+  "resources": {
+    "python_interpreter": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\python.exe",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Old project Python 3.10 environment; reused read-only via the isolation launcher with -B."
+    },
+    "act_checkpoint": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\01-new-stage\\training\\act\\checkpoints_2026-08-27_23-14\\final_model",
+      "role": "read_only",
+      "kind": "dir",
+      "note": "Original ACT configuration (A0): chunk_size=16, n_action_steps=6, temporal_ensemble_coeff=null. Also the weights behind A2 (inference config only)."
+    },
+    "diffusion_checkpoint": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion",
+      "role": "read_only",
+      "kind": "dir",
+      "note": "Author-pretrained diffusion checkpoint; 100-step DDPM at inference (config num_inference_steps=null)."
+    },
+    "dataset": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht",
+      "role": "read_only",
+      "kind": "dir",
+      "note": "208 episodes / 25923 frames / 10 Hz LeRobot v3.0 dataset."
+    },
+    "dataset_meta_info": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\info.json",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Dataset feature contract used to build inference frames."
+    },
+    "env_xml": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml",
+      "role": "read_only",
+      "kind": "file",
+      "note": "MuJoCo scene: T_block (freejoint), T_sign (target), target_mocap, top_view/side_view cameras."
+    },
+    "env_xml_include": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100_leader.xml",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Scene include resolved relative to env_xml; part of the frozen model definition."
+    },
+    "env_source": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src",
+      "role": "read_only",
+      "kind": "dir",
+      "note": "env_gym_ee.py (PushT gym env) and helper.py (predicate, coverage). Loaded read-only via temporary sys.path insertion; never written."
+    },
+    "eval_policies_source": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\eval_policies.py",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Reference only: load/build_inference_frame/fix_obs_batch semantics. MUST NOT be imported (TDMPC global patch + old default paths)."
+    },
+    "label_report": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht-reward-labels-v2\\label_report.json",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Per-episode estimated target localisation (estimates, not ground truth)."
+    },
+    "alpha_probe": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\alpha\\_probe\\act_pilot_a0a1a2",
+      "role": "read_only",
+      "kind": "dir",
+      "note": "Historical A0/A1/A2 CSVs, analysis.json, manifest.json (read-only evidence)."
+    },
+    "act_horizon_pilot_source": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\alpha\\_probe\\act_horizon_pilot.py",
+      "role": "read_only",
+      "kind": "file",
+      "note": "A2 mode-switch reference (apply_mode). MUST NOT be run: writing it would overwrite historical outputs."
+    },
+    "historical_eval_dir": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\01-new-stage\\evaluation",
+      "role": "read_only",
+      "kind": "dir",
+      "note": "Historical eval CSVs including the diffusion 100-seed record."
+    },
+    "historical_diffusion_csv": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\01-new-stage\\evaluation\\eval_results_20260828_diffusion_cov100.csv",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Explicit diffusion seeds 1000-1099 record used for the 2x2 recomputation."
+    },
+    "probe_analysis": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\alpha\\_probe\\act_pilot_a0a1a2\\analysis.json",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Historical paired analysis (n=99, complete=false artifact)."
+    },
+    "probe_manifest": {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\alpha\\_probe\\act_pilot_a0a1a2\\manifest.json",
+      "role": "read_only",
+      "kind": "file",
+      "note": "Records the md5 of model.safetensors used for the A0/A1/A2 probe; cross-checked against current ACT weights."
+    }
+  },
+  "output_roots": {
+    "runs": "C:\\Users\\28389\\Desktop\\doastra\\runs",
+    "runtime": "C:\\Users\\28389\\Desktop\\doastra\\.runtime",
+    "data_derived": "C:\\Users\\28389\\Desktop\\doastra\\data\\derived"
+  },
+  "forbidden_write_roots": [
+    "C:\\Users\\28389\\Desktop\\lerobot"
+  ]
+}
