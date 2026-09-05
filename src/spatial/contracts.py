@@ -136,7 +136,7 @@ def resolve_model_variants(spec: dict, variants_path: Path | str | None = None,
         variants_path if variants_path is not None else spec.get("model_variants_path"))
     validate_model_variants(manifest, check_paths=True)
     table = manifest["variants"]
-    resolved = {vid: dict(table[vid]) for vid in ids}
+    resolved = {vid: {**table[vid], "variant_id": vid} for vid in ids}
     if check_fingerprints:
         for vid, v in resolved.items():
             for fname, expected in v["fingerprints"].items():
@@ -314,6 +314,14 @@ def validate_spec(spec: dict, check_paths: bool = True) -> None:
             raise ValueError(f"environment.{field}: must be a non-empty path string, got {p!r}")
         if check_paths and not Path(p).exists():
             raise FileNotFoundError(f"environment.{field}: path missing: {p}")
+    xml_fp = env.get("xml_sha256")
+    if xml_fp is not None:
+        if not isinstance(xml_fp, str) or not _SHA256_RE.match(xml_fp):
+            raise ValueError(
+                f"environment.xml_sha256: must be a 64-hex lowercase sha256, got {xml_fp!r}")
+        if check_paths and sha256_file(env["xml_path"]) != xml_fp:
+            raise ValueError(
+                f"environment.xml_sha256: mismatch for {env['xml_path']}; refusing to run")
 
 
 def inference_seed(seeds_cfg: dict, repeat: int, env_seed: int) -> int:
