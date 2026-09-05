@@ -3,7 +3,7 @@
  "campaign_id": "_selftest_nano",
  "stage_status": {
   "T05_nano": {
-   "last_run_id": "20260905T050737Z-d00c67be",
+   "last_run_id": "20260905T052010Z-08ccdf4b",
    "last_verdict": "PASS"
   }
  },
@@ -129,13 +129,6 @@
    "exit_code": 0
   },
   {
-   "run_id": "run-x",
-   "stage_id": "T05_nano",
-   "verdict": "PASS",
-   "run_dir": "dir/run-x",
-   "recorded_at_utc": "2026-09-05T05:07:25Z"
-  },
-  {
    "run_id": "20260905T050725Z-32eae397",
    "stage_id": "T05_nano",
    "verdict": "FAIL",
@@ -173,6 +166,53 @@
    "verdict": "PASS",
    "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T050737Z-d00c67be",
    "recorded_at_utc": "2026-09-05T05:07:38Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "run-x",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "dir/run-x",
+   "recorded_at_utc": "2026-09-05T05:19:57Z"
+  },
+  {
+   "run_id": "20260905T051958Z-9d64ebf8",
+   "stage_id": "T05_nano",
+   "verdict": "FAIL",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T051958Z-9d64ebf8",
+   "recorded_at_utc": "2026-09-05T05:20:05Z",
+   "exit_code": 4
+  },
+  {
+   "run_id": "20260905T052006Z-20646660",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T052006Z-20646660",
+   "recorded_at_utc": "2026-09-05T05:20:07Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T052007Z-8a854adf",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T052007Z-8a854adf",
+   "recorded_at_utc": "2026-09-05T05:20:08Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T052008Z-74808ca0",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T052008Z-74808ca0",
+   "recorded_at_utc": "2026-09-05T05:20:09Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T052010Z-08ccdf4b",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T052010Z-08ccdf4b",
+   "recorded_at_utc": "2026-09-05T05:20:11Z",
    "exit_code": 0
   }
  ]

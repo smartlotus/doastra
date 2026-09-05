@@ -1,0 +1,69 @@
+{
+ "key": "1|act_a0|home|31000|1|author_unknown",
+ "key_sha256": "1b33ee4ae4c9adf3446c5c9059a977ac562ec1296774d5a1b264ee4deec258e8",
+ "row": {
+  "protocol_version": 1,
+  "model_variant": "act_a0",
+  "condition_id": "home",
+  "env_seed": 31000,
+  "inference_repeat": 1,
+  "train_seed_id": "author_unknown",
+  "key": "1|act_a0|home|31000|1|author_unknown",
+  "success": false,
+  "initial_success": false,
+  "valid_for_primary": true,
+  "steps": 3,
+  "task_sim_time_s": 0.0,
+  "episode_wall_s": 0.006172099994728342,
+  "policy_call_count": 3,
+  "policy_compute_ms_total": 0.15829999756533653,
+  "policy_latency_ms_p50": 0.04079999780515209,
+  "policy_latency_ms_p95": 0.08238000009441748,
+  "timeout": true,
+  "error_type": "",
+  "end_reason": "timeout",
+  "final_dx_m": -0.04999999999999999,
+  "final_dy_m": 0.0,
+  "final_dxy_m": 0.04999999999999999,
+  "final_yaw_error_deg": 5.7,
+  "coverage": 0.5,
+  "source_run": "20260905T052010Z-08ccdf4b",
+  "trace_sha256": "cda675211dbe902f0005ea9fdfa9599ceba4481b892b17a8b46e2c33f2361677",
+  "trace_file": "1b33ee4ae4c9adf3446c5c9059a977ac562ec1296774d5a1b264ee4deec258e8.npz"
+ },
+ "initial_truth": {
+  "initial_success": false,
+  "target_xy": [
+   0.25,
+   0.0
+  ],
+  "block_xy": [
+   0.2,
+   0.0
+  ],
+  "condition_id": "home"
+ },
+ "seeds": {
+  "protocol_version": 1,
+  "env_seed": 31000,
+  "inference_repeat": 1,
+  "inference_seed": 1032000,
+  "train_seed_id": "author_unknown",
+  "run_id": "20260905T052010Z-08ccdf4b"
+ },
+ "condition": {
+  "condition_id": "home",
+  "kind": "home",
+  "dx_m": 0.0,
+  "dy_m": 0.0
+ },
+ "runtime_flags": {
+  "torch_deterministic": false,
+  "cudnn_benchmark": false,
+  "cuda_available": true,
+  "device": "cpu"
+ },
+ "policy_forward_counting": "policy_call_count counts select_action invocations, NOT network forwards. ACT queue mode (A0) and the diffusion policy BOTH fill an action queue of n_action_steps=6 with one network forward and then pop one action per step: for them roughly 1 forward serves 6 select_action calls (the queue drains once per episode after policy.reset). Temporal-ensemble mode (A2) forwards on every single call. Per-call latencies therefore mix forward-heavy and pop-only calls; see policy_latency_ms_p50/p95 for the split.",
+ "error_detail": null,
+ "sealed_at_utc": "2026-09-05T05:20:10Z"
+}
