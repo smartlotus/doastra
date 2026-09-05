@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "protocol_version": 1,
-  "protocol_id": "spatial_v1",
+  "protocol_version": 2,
+  "protocol_id": "spatial_v2",
   "campaign_id": "spatial_v1",
-  "stage_id": "T06_baseline",
-  "created_at_utc": "2026-09-05T05:40:00Z",
-  "description": "T06 baseline: 3 models x 20 seeds x 3 repeats x home = 180 episodes at 1000 steps. Per plan section 7-T06: per-model pilot first, no parameter tuning on deviations, home floor 0.50 pauses the chain (diagnostic trigger, not a deletion excuse).",
-  "model_variants_path": "C:\\Users\\28389\\Desktop\\doastra\\configs\\model_variants.json",
-  "model_specs": ["act_a0", "act_a2", "diffusion"],
+  "stage_id": "R01_nano",
+  "created_at_utc": "2026-09-05T06:00:00Z",
+  "description": "R01 dedicated nano chain per plan amendment 2.1 section 6: home + object_x_p010, 4 variants, env seeds 31000-31001, 1 inference repeat, 3 steps = 16 episodes through the real load->condition->record->verify->analyze chain. Low success rates are NOT faults. The historical 6-episode V1 nano run stays untouched; this run freezes its own provenance (amendment 2.1: new tests and nano must not reuse old PASS tickets).",
+  "model_variants_path": "C:\\Users\\28389\\Desktop\\doastra\\configs\\model_variants_v2.json",
+  "model_specs": ["act_a0", "act_step1_no_te", "act_a2", "diffusion"],
   "condition_specs": {
-    "builtin": "v1_26",
-    "select": ["home"]
+    "builtin": "v2_38",
+    "select": ["home", "object_x_p010"]
   },
   "seeds": {
-    "env_seeds": [31000, 31001, 31002, 31003, 31004, 31005, 31006, 31007, 31008, 31009, 31010, 31011, 31012, 31013, 31014, 31015, 31016, 31017, 31018, 31019],
-    "inference_repeats": [1, 2, 3],
+    "env_seeds": [31000, 31001],
+    "inference_repeats": [1],
     "train_seed_id": "author_unknown",
     "inference_seed_base": 1000000,
     "inference_seed_stride": 1000,
     "inference_seed_formula": "base + stride*repeat + env_seed; same numbering for all models",
     "bootstrap_seed": 73001
   },
-  "max_steps": 1000,
-  "budget_hours": 12.0,
+  "max_steps": 3,
+  "budget_hours": 1.0,
   "output_root": "C:\\Users\\28389\\Desktop\\doastra\\runs",
   "success_predicate": {
     "pos_tol_m": 0.015,
@@ -44,7 +44,7 @@
     "render_width": 224,
     "render_height": 224,
     "device": "auto",
-    "mujoco_gl_note": "MUJOCO_GL must stay unset on Windows (glfw/wgl only); set by nothing in this project.",
+    "mujoco_gl_note": "MUJOCO_GL must stay unset on Windows (glfw/wgl only).",
     "cache_mirror": {
       "torchvision_resnet18_imagenet1k_v1": {
         "file": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\cache\\torch\\hub\\checkpoints\\resnet18-f37072fd.pth",
@@ -55,15 +55,9 @@
       }
     }
   },
-  "stage_runner": {
-    "baseline_report": true,
-    "home_floor": 0.5,
-    "screenshots": {
-      "enabled": false
-    },
-    "feasibility": {
-      "default": "confirmed_expert_demos",
-      "home": "confirmed_expert_demos"
-    }
+  "amendment": {
+    "document": "docs/decisions/PLAN_AMENDMENT_2_1_LITERATURE.md",
+    "dispatch": "docs/decisions/DISPATCH_R01_LITERATURE_ALIGNMENT.md",
+    "scope_note": "This spec is the R01 dispatch scope ONLY. T06/T07 quantities (240/1520) live in protocol_v2_design.json as design, not as launchable specs; formal stages still require planner tickets bound to the new spec hashes."
   }
 }

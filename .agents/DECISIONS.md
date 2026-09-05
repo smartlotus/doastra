@@ -15,3 +15,6 @@
 | 2026-09-05 | T07 票的 prerequisite_gate 字段由链在运行时从 T06 实际 gate 填充（对应计划"G1预先条件授权"）；直接用该票文件走 --ticket 会被校验拒绝 | gate hash 依赖 T06 运行结果，无法预写；运行时填充保持 hash 链完整 | 本次提交 |
 | 2026-09-05 | .gitignore 排除 runs/**/traces/*.npz 与 runs/_selftest_*/ | T07 轨迹约 260MB 不适合入库；验收票/JSON/CSV/报告仍入库，trace hash 由 gate 本地核验 | 本次提交 |
 | 2026-09-05 | gpu_preflight 只统计其他进程的显存占用（--query-compute-apps 按 PID 排除自身） | 同解释器内先前的 CUDA 上下文不应阻塞后续阶段；全量测试暴露此问题 | 本次提交 |
+| 2026-09-05 | 撤销上一轮自签的 T06/T07 阶段票与 configs/launch/（含 launch_plan），改按修订2.1交付 R01 | 规划者明确"不签发T06批准票""不能自签T06/T07票"；修订2.1数量变更（240/1520/780） | 本次提交 |
+| 2026-09-05 | 新增 act_step1_no_te（队列1无TE）与 object_shift 12条件（v2_38=26+12），v1_26 语义逐行不变 | DISPATCH_R01 必须完成项；修订2.1 §4/§5 | 本次提交 |
+| 2026-09-05 | T06/T07 预算估计：T06≈8h<12h；T07 的 Diffusion 最坏≈59h≫24h（20%失败≈17h），需规划者分批决策 | R01 实测外推，粗界；禁止缩步数/挑有利点 | R01_REVIEW_PACKET §7 |

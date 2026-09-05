@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "doastra",
-  "updated_at": "2026-09-05T05:20:00Z",
-  "updated_by": "ZCode (exec AI)",
+  "updated_at": "2026-09-05T08:43:39Z",
+  "updated_by": "ZCode (exec AI, R01)",
   "paused": true,
   "active_owner": null,
   "owner_note": "active_owner+start_time 标记当前重型任务持有者；重资源任务（GPU训练/评估）全局串行。paused=true：G1 决策门，等待规划者审查后签发 T06 阶段票。",
@@ -31,7 +31,9 @@
       "gate_report": "git commit b9e9723 (pytest exit 0)",
       "attempts": 1,
       "last_error": null,
-      "depends_on": ["T00"]
+      "depends_on": [
+        "T00"
+      ]
     },
     {
       "id": "T02",
@@ -43,7 +45,9 @@
       "gate_report": "git commit 46c143a (pytest exit 0)",
       "attempts": 1,
       "last_error": null,
-      "depends_on": ["T01"]
+      "depends_on": [
+        "T01"
+      ]
     },
     {
       "id": "T03",
@@ -55,7 +59,9 @@
       "gate_report": "git commit b7c413c (pytest exit 0)",
       "attempts": 1,
       "last_error": null,
-      "depends_on": ["T02"]
+      "depends_on": [
+        "T02"
+      ]
     },
     {
       "id": "T04",
@@ -67,7 +73,9 @@
       "gate_report": "git commit 502ee99 (pytest exit 0)",
       "attempts": 1,
       "last_error": null,
-      "depends_on": ["T03"]
+      "depends_on": [
+        "T03"
+      ]
     },
     {
       "id": "T05",
@@ -79,7 +87,23 @@
       "gate_report": "runs/spatial_v1/20260905T050335Z-56bc8d80/gate_report.json",
       "attempts": 1,
       "last_error": null,
-      "depends_on": ["T04", "T00"]
+      "depends_on": [
+        "T04",
+        "T00"
+      ]
+    },
+    {
+      "id": "R01",
+      "name": "文献对照增量nano（修订2.1：16集，4变体，home+object_x_p010）",
+      "status": "PASS",
+      "run_id": "20260905T083853Z-bb8a5778",
+      "run_dir": "runs/spatial_v1/20260905T083853Z-bb8a5778",
+      "gate_report": "runs/spatial_v1/20260905T083853Z-bb8a5778/gate_report.json",
+      "attempts": 1,
+      "last_error": null,
+      "depends_on": [
+        "T05"
+      ]
     },
     {
       "id": "G1",
@@ -91,23 +115,27 @@
       "gate_report": "G1_REVIEW_PACKET.md",
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["T05"]
+      "depends_on": [
+        "T05"
+      ]
     },
     {
       "id": "T06",
-      "name": "新seed基线与重复稳定性（180集，需阶段票）",
+      "name": "新seed基线与重复稳定性（修订2.1：4变体，240集，需阶段票）",
       "status": "BLOCKED",
-      "gate_criteria": "BASELINE_REPORT.md + 180条记录 + gate；任一模型home点估计<.50触发技术复核暂停",
+      "gate_criteria": "BASELINE_REPORT.md + 240条记录 + gate；home点估计<.50触发技术复核暂停",
       "run_id": null,
       "run_dir": null,
       "gate_report": null,
       "attempts": 0,
       "last_error": "等待G1阶段票（campaign对无票T06+拒绝执行）",
-      "depends_on": ["G1"]
+      "depends_on": [
+        "G1"
+      ]
     },
     {
       "id": "T07",
-      "name": "配对空间扫描（26条件x20seedx2模型=1040集，需阶段票）",
+      "name": "配对空间扫描（修订2.1：38条件x2模型x20seed=1520集，需阶段票）",
       "status": "BLOCKED",
       "gate_criteria": "逐条件成功率/Wilson区间/有符号终点响应；可行性标注；预算<=24h",
       "run_id": null,
@@ -115,7 +143,9 @@
       "gate_report": null,
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["T06"]
+      "depends_on": [
+        "T06"
+      ]
     },
     {
       "id": "T08",
@@ -127,7 +157,9 @@
       "gate_report": null,
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["T07"]
+      "depends_on": [
+        "T07"
+      ]
     },
     {
       "id": "T09",
@@ -139,7 +171,9 @@
       "gate_report": null,
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["G2"]
+      "depends_on": [
+        "G2"
+      ]
     },
     {
       "id": "T10",
@@ -151,7 +185,9 @@
       "gate_report": null,
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["G2"]
+      "depends_on": [
+        "G2"
+      ]
     },
     {
       "id": "T11",
@@ -163,7 +199,9 @@
       "gate_report": null,
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["T10"]
+      "depends_on": [
+        "T10"
+      ]
     },
     {
       "id": "T12",
@@ -175,13 +213,46 @@
       "gate_report": null,
       "attempts": 0,
       "last_error": null,
-      "depends_on": ["G3"]
+      "depends_on": [
+        "G3"
+      ]
+    },
+    {
+      "id": "T07M",
+      "name": "可选机制面板（修订2.1：13条件x3ACT变体=780，或复用A2后新跑520）",
+      "status": "BLOCKED",
+      "run_id": null,
+      "run_dir": null,
+      "gate_report": null,
+      "attempts": 0,
+      "last_error": "G1单独决策，不自动追加",
+      "depends_on": [
+        "G1"
+      ]
     }
   ],
   "decision_gates": {
-    "G1": {"after": "T05", "status": "awaiting_planner", "evidence": "G1_REVIEW_PACKET.md"},
-    "G2": {"after": "T08", "status": "pending"},
-    "G3": {"after": "T11", "status": "pending"}
+    "G1": {
+      "after": "T05",
+      "status": "awaiting_planner",
+      "evidence": "G1_REVIEW_PACKET.md"
+    },
+    "G2": {
+      "after": "T08",
+      "status": "pending"
+    },
+    "G3": {
+      "after": "T11",
+      "status": "pending"
+    },
+    "R01_review": {
+      "after": "R01",
+      "status": "awaiting_planner",
+      "evidence": "runs/spatial_v1/20260905T083853Z-bb8a5778/R01_REVIEW_PACKET.md"
+    }
   },
-  "notes": "写权限：仅编排器（读-改-写，原子替换）。其他进程/Agent 只读。T06以后无票拒绝执行（IMPLEMENTATION_PLAN 5-T05；campaign.dispatch_stage 已实现并测试）。"
+  "notes": "写权限：仅编排器（读-改-写，原子替换）。其他进程/Agent 只读。T06以后无票拒绝执行（IMPLEMENTATION_PLAN 5-T05；campaign.dispatch_stage 已实现并测试）。",
+  "amendments": [
+    "docs/decisions/PLAN_AMENDMENT_2_1_LITERATURE.md"
+  ]
 }

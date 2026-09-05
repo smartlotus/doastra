@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "document_type": "DESIGN_ONLY_NOT_A_LAUNCHABLE_SPEC",
+  "created_at_utc": "2026-09-05T06:00:00Z",
+  "source": "docs/decisions/PLAN_AMENDMENT_2_1_LITERATURE.md section 6",
+  "warning": "This file DESCRIBES pre-registered budgets for future formal stages. It is deliberately NOT a valid run spec: it has no model_specs/condition_specs/seeds, and campaign refuses to launch any of these stages without a planner-issued ticket bound to the stage's own frozen spec hash. Do not copy fields from here into a runnable spec without a ticket.",
+  "stages": [
+    {
+      "id": "T06_baseline",
+      "design": "home, 4 variants, env seeds 31000-31019, 3 inference repeats, 1000 steps",
+      "expected_episodes": 240,
+      "max_wall_hours": 12,
+      "status": "design_only_not_approved",
+      "note": "T06 budget cap stays 12h; the episode-count increase does NOT auto-approve a higher budget. Exec AI must provide worst-case per-episode cost and batching estimate; if over budget the planner splits or shrinks the pre-registered design. Never shorten 1000 steps or keep only favourable points."
+    },
+    {
+      "id": "T07_scan",
+      "design": "all 38 conditions, act_a2 + diffusion, env seeds 32000-32019, 1 inference repeat, 1000 steps",
+      "expected_episodes": 1520,
+      "max_wall_hours": 24,
+      "status": "design_only_not_approved"
+    },
+    {
+      "id": "T07M_mechanism_panel",
+      "design": "home + object/target/joint +-x,+-y 20mm = 13 conditions, 3 ACT variants, env seeds 32000-32019",
+      "expected_episodes": 780,
+      "status": "optional_g1_separate_decision_never_auto_appended",
+      "reuse_note": "A2 rows can explicitly reference the matching T07 keys ONLY if protocol/initial-state/implementation-version/timing/seeds and hashes are identical; then the new runtime is 520 episodes. Equal seeds alone never justify reuse, and reused rows are never counted as new independent samples."
+    }
+  ],
+  "statistics_note": "tau=0.80, seed clustering, common-valid-initial-state pairing, zero-success intervals, exploration/confirmation separation all carry over (amendment 2.1 section 7). One interval algorithm only: Wilson + existing cluster bootstrap.",
+  "estimates_separately_provided_in": "runs/spatial_v1/g1_evidence/R01 nano terminal projection + R01_REVIEW_PACKET.md"
+}

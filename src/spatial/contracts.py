@@ -14,12 +14,12 @@ import math
 import re
 from pathlib import Path
 
-from spatial.conditions import BUILTIN_SET_ID, build_v1_conditions
+from spatial.conditions import BUILTIN_SET_ID, BUILTIN_SET_ID_V2, build_v1_conditions, build_v2_conditions
 from spatial.isolation import NEW_ROOT, resolve_output
 
-ALLOWED_MODEL_VARIANTS = ("act_a0", "act_a2", "diffusion")
+ALLOWED_MODEL_VARIANTS = ("act_a0", "act_a2", "act_step1_no_te", "diffusion")
 ALLOWED_POLICY_TYPES = ("act", "diffusion")
-ALLOWED_CONDITION_KINDS = ("home", "target_shift", "joint_shift")
+ALLOWED_CONDITION_KINDS = ("home", "target_shift", "joint_shift", "object_shift")
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _DEFAULT_VARIANTS_PATH = NEW_ROOT / "configs" / "model_variants.json"
@@ -108,6 +108,15 @@ def validate_model_variants(variants: dict, check_paths: bool = True) -> dict:
             if nas != 1:
                 raise ValueError(
                     "variants.act_a2.inference.n_action_steps: A2 predicts every step (must be 1)")
+        if vid == "act_step1_no_te":
+            # amendment 2.1: step1 control. NOT the historical A1 (queue of 3):
+            # A0->step1 isolates the execution-strategy change, step1->A2 the TE contribution.
+            if te is not None:
+                raise ValueError(
+                    "variants.act_step1_no_te.inference.temporal_ensemble_coeff: must be null")
+            if nas != 1:
+                raise ValueError(
+                    "variants.act_step1_no_te.inference.n_action_steps: must be 1")
         train_seed_id = spec.get("train_seed_id")
         if not isinstance(train_seed_id, str) or not train_seed_id:
             raise ValueError(
@@ -191,15 +200,19 @@ def validate_spec(spec: dict, check_paths: bool = True) -> None:
     # --- condition_specs ---------------------------------------------------
     cs = spec.get("condition_specs")
     if isinstance(cs, dict):
-        if cs.get("builtin") != BUILTIN_SET_ID:
+        builtin = cs.get("builtin")
+        if builtin == BUILTIN_SET_ID:
+            known = {r["condition_id"] for r in build_v1_conditions()}
+        elif builtin == BUILTIN_SET_ID_V2:
+            known = {r["condition_id"] for r in build_v2_conditions()}
+        else:
             raise ValueError(
-                f"condition_specs.builtin: unknown builtin set {cs.get('builtin')!r}; "
-                f"only {BUILTIN_SET_ID!r} is defined")
+                f"condition_specs.builtin: unknown builtin set {builtin!r}; "
+                f"only {BUILTIN_SET_ID!r} and {BUILTIN_SET_ID_V2!r} are defined")
         select = cs.get("select")
         if select is not None:
             if not isinstance(select, list) or not select or not all(isinstance(s, str) for s in select):
                 raise ValueError(f"condition_specs.select: must be a list of condition ids")
-            known = {r["condition_id"] for r in build_v1_conditions()}
             unknown = [s for s in select if s not in known]
             if unknown:
                 raise ValueError(f"condition_specs.select: unknown condition ids {unknown}")

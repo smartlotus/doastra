@@ -3,7 +3,7 @@
  "campaign_id": "_selftest_nano",
  "stage_status": {
   "T05_nano": {
-   "last_run_id": "20260905T081854Z-2ea26faf",
+   "last_run_id": "20260905T084613Z-e724d239",
    "last_verdict": "PASS"
   }
  },
@@ -249,13 +249,6 @@
    "exit_code": 0
   },
   {
-   "run_id": "run-x",
-   "stage_id": "T05_nano",
-   "verdict": "PASS",
-   "run_dir": "dir/run-x",
-   "recorded_at_utc": "2026-09-05T08:18:39Z"
-  },
-  {
    "run_id": "20260905T081839Z-cb74c380",
    "stage_id": "T05_nano",
    "verdict": "FAIL",
@@ -293,6 +286,133 @@
    "verdict": "PASS",
    "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T081854Z-2ea26faf",
    "recorded_at_utc": "2026-09-05T08:18:54Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083052Z-d8154cc2",
+   "stage_id": "T05_nano",
+   "verdict": "FAIL",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083052Z-d8154cc2",
+   "recorded_at_utc": "2026-09-05T08:31:03Z",
+   "exit_code": 4
+  },
+  {
+   "run_id": "20260905T083103Z-b3091081",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083103Z-b3091081",
+   "recorded_at_utc": "2026-09-05T08:31:04Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083104Z-10761afd",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083104Z-10761afd",
+   "recorded_at_utc": "2026-09-05T08:31:05Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083105Z-5f3e9018",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083105Z-5f3e9018",
+   "recorded_at_utc": "2026-09-05T08:31:06Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083106Z-9fbd0b09",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083106Z-9fbd0b09",
+   "recorded_at_utc": "2026-09-05T08:31:07Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083710Z-9e9a3785",
+   "stage_id": "T05_nano",
+   "verdict": "FAIL",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083710Z-9e9a3785",
+   "recorded_at_utc": "2026-09-05T08:37:21Z",
+   "exit_code": 4
+  },
+  {
+   "run_id": "20260905T083721Z-7e032e81",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083721Z-7e032e81",
+   "recorded_at_utc": "2026-09-05T08:37:22Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083722Z-d0fe888a",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083722Z-d0fe888a",
+   "recorded_at_utc": "2026-09-05T08:37:23Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083723Z-de12a744",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083723Z-de12a744",
+   "recorded_at_utc": "2026-09-05T08:37:24Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T083724Z-29705632",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T083724Z-29705632",
+   "recorded_at_utc": "2026-09-05T08:37:25Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "run-x",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "dir/run-x",
+   "recorded_at_utc": "2026-09-05T08:46:00Z"
+  },
+  {
+   "run_id": "20260905T084600Z-c911c8e1",
+   "stage_id": "T05_nano",
+   "verdict": "FAIL",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T084600Z-c911c8e1",
+   "recorded_at_utc": "2026-09-05T08:46:10Z",
+   "exit_code": 4
+  },
+  {
+   "run_id": "20260905T084610Z-9c37e8a3",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T084610Z-9c37e8a3",
+   "recorded_at_utc": "2026-09-05T08:46:11Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T084611Z-f3667111",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T084611Z-f3667111",
+   "recorded_at_utc": "2026-09-05T08:46:12Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T084612Z-4f4dfcb6",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T084612Z-4f4dfcb6",
+   "recorded_at_utc": "2026-09-05T08:46:13Z",
+   "exit_code": 0
+  },
+  {
+   "run_id": "20260905T084613Z-e724d239",
+   "stage_id": "T05_nano",
+   "verdict": "PASS",
+   "run_dir": "C:\\Users\\28389\\Desktop\\doastra\\runs\\_selftest_nano\\20260905T084613Z-e724d239",
+   "recorded_at_utc": "2026-09-05T08:46:14Z",
    "exit_code": 0
   }
  ]

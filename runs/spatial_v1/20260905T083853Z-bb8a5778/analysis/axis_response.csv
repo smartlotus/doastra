@@ -1,0 +1,5 @@
+axis,ci_high,ci_low,condition_id,delta_m,kind,label,mean_final_signed_m,model_variant,n_valid,rate,success_valid
+x,0.6576197724933469,0.0,object_x_p010,0.01,object_shift,evidence_below_threshold,-0.018627974553352397,act_a0,2,0.0,0
+x,0.6576197724933469,0.0,object_x_p010,0.01,object_shift,evidence_below_threshold,-0.018627974553352397,act_a2,2,0.0,0
+x,0.6576197724933469,0.0,object_x_p010,0.01,object_shift,evidence_below_threshold,-0.018627974553352397,act_step1_no_te,2,0.0,0
+x,0.6576197724933469,0.0,object_x_p010,0.01,object_shift,evidence_below_threshold,-0.018627974553352397,diffusion,2,0.0,0

@@ -5,9 +5,12 @@ insertion (never runs any old `main`), applies V1 conditions deterministically
 on top of a single env.reset, and records ground-truth state for logging and
 metrics only — truth is never fed to the (vision-only) policy.
 
-Condition mechanics (plan 4.1):
+Condition mechanics (plan 4.1 + amendment 2.1):
 - target_shift: translate the T_sign body_pos by delta AFTER reset.
 - joint_shift:  translate T_sign body_pos AND the block qpos xy by delta.
+- object_shift: translate ONLY the block qpos xy by delta (target, robot and
+  cameras unchanged). Note the caveat from amendment 2.1: object offsets may
+  change reachability/occlusion/contact paths — not a single visual factor.
 - The condition is applied to the SAME post-reset base state; no extra RNG
   draw is consumed, so equal seeds keep identical base initialisations.
 - mj_forward + a fresh get_observation() after conditioning: the caller never
@@ -176,7 +179,7 @@ def apply_condition(env, condition: dict, env_seed: int,
     truth, the initial predicate result (full 0-180 deg error), and the old
     helper cross-check.
     """
-    assert condition["kind"] in ("home", "target_shift", "joint_shift"), \
+    assert condition["kind"] in ("home", "target_shift", "joint_shift", "object_shift"), \
         f"unknown condition kind: {condition['kind']!r}"
 
     obs0, _ = env.reset(seed=int(env_seed))  # the ONLY reset call
@@ -186,7 +189,7 @@ def apply_condition(env, condition: dict, env_seed: int,
 
     if condition["kind"] in ("target_shift", "joint_shift"):
         env.model.body_pos[b["sign_body_id"]][:2] += [dx, dy]
-    if condition["kind"] == "joint_shift":
+    if condition["kind"] in ("joint_shift", "object_shift"):
         block_adr = int(env.model.jnt_qposadr[env.model.body_jntadr[b["block_body_id"]]])
         env.data.qpos[block_adr:block_adr + 2] += [dx, dy]
 

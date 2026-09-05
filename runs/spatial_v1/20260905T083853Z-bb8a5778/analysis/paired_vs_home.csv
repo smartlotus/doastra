@@ -1,0 +1,5 @@
+both,cond_only,condition_id,home_only,kind,mcnemar_p,model_variant,n_common_valid,neither,note
+0,0,object_x_p010,0,object_shift,1.0,act_a0,2,2,"a=home, b=condition; pairing restricted to seeds valid in both"
+0,0,object_x_p010,0,object_shift,1.0,act_a2,2,2,"a=home, b=condition; pairing restricted to seeds valid in both"
+0,0,object_x_p010,0,object_shift,1.0,act_step1_no_te,2,2,"a=home, b=condition; pairing restricted to seeds valid in both"
+0,0,object_x_p010,0,object_shift,1.0,diffusion,2,2,"a=home, b=condition; pairing restricted to seeds valid in both"

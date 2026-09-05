@@ -1,0 +1,9 @@
+ci_high,ci_low,condition_id,errors,feasibility,initial_success,kind,label,mean_final_dx_m,mean_final_dy_m,mean_steps,model_variant,n_raw,n_valid,rate,success_valid,timeouts
+0.6576197724933469,0.0,home,0,unknown,0,home,evidence_below_threshold,-0.028627974553352406,-0.026428543503712702,3.0,act_a0,2,2,0.0,0,2
+0.6576197724933469,0.0,object_x_p010,0,unknown,0,object_shift,evidence_below_threshold,-0.018627974553352397,-0.026428543503712702,3.0,act_a0,2,2,0.0,0,2
+0.6576197724933469,0.0,home,0,unknown,0,home,evidence_below_threshold,-0.028627974553352406,-0.026428543503712702,3.0,act_a2,2,2,0.0,0,2
+0.6576197724933469,0.0,object_x_p010,0,unknown,0,object_shift,evidence_below_threshold,-0.018627974553352397,-0.026428543503712702,3.0,act_a2,2,2,0.0,0,2
+0.6576197724933469,0.0,home,0,unknown,0,home,evidence_below_threshold,-0.028627974553352406,-0.026428543503712702,3.0,act_step1_no_te,2,2,0.0,0,2
+0.6576197724933469,0.0,object_x_p010,0,unknown,0,object_shift,evidence_below_threshold,-0.018627974553352397,-0.026428543503712702,3.0,act_step1_no_te,2,2,0.0,0,2
+0.6576197724933469,0.0,home,0,unknown,0,home,evidence_below_threshold,-0.028627974553352406,-0.026428543503712702,3.0,diffusion,2,2,0.0,0,2
+0.6576197724933469,0.0,object_x_p010,0,unknown,0,object_shift,evidence_below_threshold,-0.018627974553352397,-0.026428543503712702,3.0,diffusion,2,2,0.0,0,2

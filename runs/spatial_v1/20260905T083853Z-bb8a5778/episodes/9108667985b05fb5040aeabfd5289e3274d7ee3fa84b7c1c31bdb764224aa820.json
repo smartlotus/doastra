@@ -1,0 +1,123 @@
+{
+ "key": "2|act_a2|home|31001|1|author_unknown",
+ "key_sha256": "9108667985b05fb5040aeabfd5289e3274d7ee3fa84b7c1c31bdb764224aa820",
+ "row": {
+  "protocol_version": 2,
+  "model_variant": "act_a2",
+  "condition_id": "home",
+  "env_seed": 31001,
+  "inference_repeat": 1,
+  "train_seed_id": "author_unknown",
+  "key": "2|act_a2|home|31001|1|author_unknown",
+  "success": false,
+  "initial_success": false,
+  "valid_for_primary": true,
+  "steps": 3,
+  "task_sim_time_s": 76.3259999999993,
+  "episode_wall_s": 0.100788099996862,
+  "policy_call_count": 3,
+  "policy_compute_ms_total": 83.29730000696145,
+  "policy_latency_ms_p50": 27.638800005661324,
+  "policy_latency_ms_p95": 29.919759994663764,
+  "timeout": true,
+  "error_type": "",
+  "end_reason": "timeout",
+  "final_dx_m": -0.0425196507417972,
+  "final_dy_m": -0.021394809626965453,
+  "final_dxy_m": 0.04759893463280989,
+  "final_yaw_error_deg": 55.7778951695602,
+  "coverage": 0.4112384008367722,
+  "source_run": "20260905T083853Z-bb8a5778",
+  "trace_sha256": "df5722b28a302dd87ad8156da0e8172c15f6b17896a28adf986864b1273a1274",
+  "trace_file": "9108667985b05fb5040aeabfd5289e3274d7ee3fa84b7c1c31bdb764224aa820.npz"
+ },
+ "initial_truth": {
+  "block_xy": [
+   0.2074803492582028,
+   -0.021394809626965453
+  ],
+  "block_yaw_rad": -0.9735079205410664,
+  "target_xy": [
+   0.25,
+   0.0
+  ],
+  "target_yaw_rad": 0.0,
+  "ee_xy": [
+   0.14803827465088415,
+   0.005618613878758617
+  ],
+  "mocap_cmd_xy": [
+   0.14232,
+   0.00594952
+  ],
+  "joint_state": [
+   0.0557265,
+   -2.35253,
+   2.69625,
+   1.17601,
+   -0.0548588
+  ],
+  "condition_id": "home",
+  "condition_kind": "home",
+  "delta_m": [
+   0.0,
+   0.0
+  ],
+  "env_seed": 31001,
+  "initial_success": false,
+  "initial_dxy_m": 0.04759893463280989,
+  "initial_yaw_err_deg": 55.7778951695602,
+  "initial_yaw_err_folded_deg": 55.7778951695602,
+  "old_helper_crosscheck": {
+   "old_ok_matches_new": true,
+   "old_dxy_m": 0.04759893463280989,
+   "dxy_matches_new": true,
+   "old_dyaw_folded_deg": 55.77789516956019,
+   "new_yaw_err_deg": 55.7778951695602,
+   "note": "old dyaw is folded min(180-e,e); the recorded error is the full 0-180 value"
+  },
+  "bodies": {
+   "block_body": "T_block",
+   "sign_body": "T_sign",
+   "block_site": "T_block_anchor",
+   "sign_site": "T_sign_anchor",
+   "ee_body": "Fixed_Jaw",
+   "mocap_body": "target_mocap",
+   "sign_home_xy": [
+    0.25,
+    0.0
+   ],
+   "ee_selection_evidence": "equality weld joint_weld binds target_mocap to Fixed_Jaw (so_arm100_leader.xml); Fixed_Jaw xpos is the true end-effector, mocap_pos is the command"
+  },
+  "joint_state_names": [
+   "Rotation",
+   "Pitch",
+   "Elbow",
+   "Wrist_Pitch",
+   "Wrist_Roll"
+  ]
+ },
+ "seeds": {
+  "protocol_version": 2,
+  "env_seed": 31001,
+  "inference_repeat": 1,
+  "inference_seed": 1032001,
+  "train_seed_id": "author_unknown",
+  "run_id": "20260905T083853Z-bb8a5778"
+ },
+ "condition": {
+  "condition_id": "home",
+  "kind": "home",
+  "dx_m": 0.0,
+  "dy_m": 0.0
+ },
+ "runtime_flags": {
+  "torch_deterministic": false,
+  "cudnn_benchmark": false,
+  "cuda_available": true,
+  "device": "cuda"
+ },
+ "policy_forward_counting": "policy_call_count counts select_action invocations, NOT network forwards. ACT queue mode (A0) and the diffusion policy BOTH fill an action queue of n_action_steps=6 with one network forward and then pop one action per step: for them roughly 1 forward serves 6 select_action calls (the queue drains once per episode after policy.reset). Temporal-ensemble mode (A2) forwards on every single call. Per-call latencies therefore mix forward-heavy and pop-only calls; see policy_latency_ms_p50/p95 for the split.",
+ "error_detail": null,
+ "sealed_at_utc": "2026-09-05T08:39:15Z"
+}

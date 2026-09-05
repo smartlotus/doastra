@@ -22,6 +22,7 @@ import json
 import math
 
 BUILTIN_SET_ID = "v1_26"
+BUILTIN_SET_ID_V2 = "v2_38"  # plan amendment 2.1: v1_26 + 12 object_shift points
 
 # Canonical order from plan 4.1: x-deltas first (positive then negative per
 # magnitude), then y-deltas; the anchor is appended last.
@@ -86,6 +87,29 @@ def build_v1_conditions() -> list[dict]:
     return rows
 
 
+def build_v2_conditions() -> list[dict]:
+    """Plan amendment 2.1: the fixed 38-condition V2 table = the untouched V1
+    26 conditions + 12 object_shift points (ONLY the block's initial xy moves;
+    target/robot/camera unchanged). Object offsets may change reachability,
+    occlusion and contact paths — reports must not claim a single visual
+    factor was isolated."""
+    rows = build_v1_conditions()
+    for dx, dy in V1_DELTAS_M:
+        axis = "x" if dy == 0.0 else "y"
+        value = dx if axis == "x" else dy
+        rows.append({
+            "condition_id": f"object_{axis}_{_signed_code(value)}",
+            "kind": "object_shift",
+            "dx_m": dx,
+            "dy_m": dy,
+        })
+    ids = [r["condition_id"] for r in rows]
+    if len(set(ids)) != len(ids):
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        raise ValueError(f"condition id collision in v2 set: {dupes}")
+    return rows
+
+
 def conditions_hash(rows: list[dict]) -> str:
     """Stable SHA256 over the canonical JSON of the condition rows."""
     canonical = json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
@@ -100,7 +124,7 @@ def _light_check_row(row: dict) -> None:
             raise ValueError(f"condition row missing field {field}: {row!r}")
     if not isinstance(row["condition_id"], str) or not row["condition_id"]:
         raise ValueError(f"condition_id must be a non-empty string: {row!r}")
-    if row["kind"] not in ("home", "target_shift", "joint_shift"):
+    if row["kind"] not in ("home", "target_shift", "joint_shift", "object_shift"):
         raise ValueError(f"condition kind not allowed: {row['kind']!r}")
     for field in ("dx_m", "dy_m"):
         v = row[field]
@@ -116,17 +140,22 @@ def _light_check_row(row: dict) -> None:
 def build_conditions(spec: dict) -> list[dict]:
     """Expand spec['condition_specs'] into the condition row list.
 
-    Accepts either {"builtin": "v1_26", "select": [ids...]} (select optional,
-    order-preserving subset) or an explicit list of condition rows. Ids stay
-    unique; NaN/inf deltas and collisions are hard errors.
+    Accepts {"builtin": "v1_26"|"v2_38", "select": [ids...]} (select optional,
+    order-preserving subset; v1_26 semantics never change) or an explicit list
+    of condition rows. Ids stay unique; NaN/inf deltas and collisions are hard
+    errors.
     """
     cs = spec.get("condition_specs")
     if isinstance(cs, dict):
-        if cs.get("builtin") != BUILTIN_SET_ID:
+        builtin = cs.get("builtin")
+        if builtin == BUILTIN_SET_ID:
+            rows = build_v1_conditions()
+        elif builtin == BUILTIN_SET_ID_V2:
+            rows = build_v2_conditions()
+        else:
             raise ValueError(
-                f"condition_specs.builtin: unknown builtin set {cs.get('builtin')!r}; "
-                f"only {BUILTIN_SET_ID!r} is defined")
-        rows = build_v1_conditions()
+                f"condition_specs.builtin: unknown builtin set {builtin!r}; "
+                f"only {BUILTIN_SET_ID!r} and {BUILTIN_SET_ID_V2!r} are defined")
         select = cs.get("select")
         if select is None:
             return rows

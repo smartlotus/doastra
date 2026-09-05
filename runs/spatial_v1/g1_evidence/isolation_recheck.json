@@ -2,7 +2,7 @@
  "schema_version": 1,
  "tool": "spatial.inventory --recheck",
  "baseline": "C:\\Users\\28389\\Desktop\\doastra\\runs\\bootstrap\\inventory.json",
- "generated_at_utc": "2026-09-05T05:06:42Z",
+ "generated_at_utc": "2026-09-05T08:40:33Z",
  "verdict": "PASS",
  "missing": [],
  "hash_drift": [],

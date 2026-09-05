@@ -270,7 +270,7 @@ def analyze_run(run_dir: str, output_dir: str) -> dict:
                  if s["condition_id"] == "home"}
 
     axis_tables = []
-    for kind in ("target_shift", "joint_shift"):
+    for kind in ("target_shift", "joint_shift", "object_shift"):
         for axis in ("x", "y"):
             axis_tables.extend(_axis_response_table(rows, conditions, models, kind, axis))
 
@@ -299,7 +299,7 @@ def analyze_run(run_dir: str, output_dir: str) -> dict:
     fig_dir = out / "figures"
     fig_dir.mkdir(exist_ok=True)
     figures = []
-    for kind in ("target_shift", "joint_shift"):
+    for kind in ("target_shift", "joint_shift", "object_shift"):
         for axis in ("x", "y"):
             png = fig_dir / f"success_{kind}_{axis}.png"
             if _plot_axis_response(axis_tables, kind, axis, png, home_rate):
