@@ -1,0 +1,2 @@
+run	status	rows	total_gb	step_gb	final_gb	opt_gb	deletable_middle_gb	del_weights_gb	del_state_gb	nsteps	keep	has_final
+doastra\.runtime\cache\torch\hub\checkpoints	NO_METRICS	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0	-	n

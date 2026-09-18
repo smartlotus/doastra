@@ -1,0 +1,17 @@
+{
+  "run": "C:\\Users\\28389\\Desktop\\doastra\\.runtime\\cache\\torch\\hub\\checkpoints",
+  "metric_sources": [],
+  "sizes": {
+    "total_gb": 0.0,
+    "step_gb": 0.0,
+    "final_gb": 0.0,
+    "opt_gb": 0.0,
+    "deletable_middle_gb": 0.0,
+    "del_weights_gb": 0.0,
+    "del_state_gb": 0.0
+  },
+  "steps": [],
+  "keep_steps": [],
+  "del_steps": [],
+  "provenance": {}
+}
